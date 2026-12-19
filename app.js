@@ -152,12 +152,12 @@ if('IntersectionObserver' in window){
       const el=entry.target;
       reveal.unobserve(el);
       if(el.getBoundingClientRect().top<0 || el.contains(document.activeElement)) continue;
-      if(el.matches('.events,.experience,.brands,#drinks')){
+      if(el.matches('.events,.experience,.brands,.founders,#drinks')){
         [...el.children].forEach((item,i)=>appear(item,0,20,i*65));
       }else appear(el);
     }
   },{rootMargin:'0px 0px -3% 0px'});
-  $$('.section h2,.events,.experience,.brands,#drinks,.event-info,.estimate,.questions .gallery,.faq-list,.contacts .actions').forEach(el=>reveal.observe(el));
+  $$('.section h2,.events,.experience,.brands,.founders,#drinks,.event-info,.estimate,.questions .gallery,.faq-list,.contacts .actions').forEach(el=>reveal.observe(el));
 }
 $$('details').forEach(el=>el.ontoggle=()=>{
   if(el.open) appear(el.querySelector('p'),0,-8);
