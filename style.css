@@ -394,7 +394,8 @@ footer{padding:40px 0 60px;border-top:1px solid var(--rule);margin-top:60px;just
 
 /* Реквизиты ИП */
 footer.wrap{justify-content:flex-start;gap:clamp(24px,4vw,60px)}
-.business{font-size:16px;line-height:1.55}
+.business{font-size:16px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+.business p{font-size:14px;line-height:1.55;margin:5px 0 0;color:#f1e7ff}
 .get-details{display:block;color:var(--mint);font-size:14px;text-decoration:underline;text-underline-offset:4px;padding-block:8px;min-height:44px;width:fit-content}
 .get-details:hover{color:var(--lime)}
 .footer-links{display:flex;align-items:center;margin-left:auto;gap:clamp(24px,3vw,48px)}
