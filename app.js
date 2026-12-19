@@ -50,7 +50,6 @@ function nav(open){
 toggle.onclick=()=>nav(!$('#nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.composedPath().includes(toggle) && $('#nav').classList.contains('open')) nav(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('#nav').classList.contains('open')){nav(false);toggle.focus()}});
-$('footer').innerHTML = `${logo}<a class="textlink" href="#contacts">Контакты</a><a class="textlink" href="#top">Наверх ↑</a>`;
 document.body.insertAdjacentHTML('beforeend', `<div class="sticky" hidden>
   <a class="btn" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer">${icon('tg')}Telegram</a>
   <a class="btn" href="tel:+79939191383">${icon('phone')}Позвонить</a>

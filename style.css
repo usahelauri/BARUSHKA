@@ -391,3 +391,21 @@ footer{padding:40px 0 60px;border-top:1px solid var(--rule);margin-top:60px;just
   .founder>.photo,.founder>img{aspect-ratio:6/5;object-position:50% 30%}
   .founder>div:last-child{padding:0 6px}
 }
+
+/* Реквизиты ИП */
+footer.wrap{justify-content:flex-start;gap:clamp(24px,4vw,60px)}
+.business{font-size:16px;line-height:1.55}
+.get-details{display:block;color:var(--mint);font-size:14px;text-decoration:underline;text-underline-offset:4px;padding-block:8px;min-height:44px;width:fit-content}
+.get-details:hover{color:var(--lime)}
+.footer-links{display:flex;align-items:center;margin-left:auto;gap:clamp(24px,3vw,48px)}
+@media(max-width:980px){
+  footer.wrap{display:grid;grid-template-columns:auto 1fr;gap:22px}
+  .business{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:540px){
+  footer.wrap{gap:16px 10px}
+  .footer-links{gap:14px;font-size:14px}
+}
+@media(max-width:360px){
+  .footer-links{font-size:12px;gap:10px}
+}
