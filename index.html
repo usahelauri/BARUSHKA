@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
   <title>Шипучий бар — выездной бар в Москве и области</title>
   <meta name="description" content="Барный кейтеринг для корпоративов, свадеб, частных вечеров и презентаций. Меню, организация выезда и состав сметы.">
   <link rel="icon" href="assets/glass.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
   <header></header>
@@ -20,7 +21,7 @@
         <div class="location"><i data-icon="pin"></i>Москва и Московская область</div>
         <h1 id="name"><span>Шипучий</span> <span>бар<svg aria-hidden="true" viewBox="0 0 145 120"><path d="M5 41 92 3 65 39 138 19 25 109 56 60Z" fill="#42f8de" stroke="#1b0931" stroke-width="6" stroke-linejoin="round"/><path d="m18 41 57-26-8 9Z" fill="white"/></svg></span></h1>
         <p>Выездной бар для корпоративов, свадеб,<br class="wide"> частных вечеров и презентаций.</p>
-        <div class="actions"><a class="btn" href="#brief">Получить расчёт <i data-icon="up"></i></a>
+        <div class="actions"><a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>Написать в Telegram</a>
           <a class="textlink" href="#events">Выбрать событие <i data-icon="down"></i></a></div>
       </div>
       <div class="feature" data-gallery="cover"></div>
@@ -36,7 +37,6 @@
     <section class="wrap section" id="menu">
       <div class="line"><h2>Пример меню</h2><label class="check"><input id="zero" type="checkbox">Только без алкоголя</label></div>
       <div id="drinks" class="grid"></div>
-      <div id="selected" role="status"></div>
     </section>
     <section class="wrap section" id="price">
       <h2>Из чего складывается смета</h2>
@@ -55,12 +55,12 @@
         <div>
           <h3>Как проходит подготовка</h3>
           <ol class="steps">
-            <li><b>Заявка</b>Вы указываете формат, место и примерное число гостей.</li>
+            <li><b>Первый разговор</b>Обсуждаем по телефону или в Telegram формат, место и примерное число гостей.</li>
             <li><b>Меню и смета</b>Менеджер проверяет дату, уточняет детали площадки и согласует с вами меню и расходы.</li>
             <li><b>В день мероприятия</b>Команда привозит оборудование, собирает стойку и готовит напитки к приходу гостей.</li>
             <li><b>После мероприятия</b>Бармены убирают рабочую зону и вывозят оборудование.</li>
           </ol>
-          <a class="btn" href="#brief">Получить расчёт <i data-icon="up"></i></a>
+          <div class="actions"><a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>Написать в Telegram</a><a class="textlink" href="tel:+79939191383"><i data-icon="phone"></i>Позвонить</a></div>
         </div>
       </div>
     </section>
@@ -71,50 +71,26 @@
     <section class="wrap section split questions" id="faq">
       <div><h2>Частые вопросы</h2><div class="gallery" data-gallery="details"></div></div>
       <div class="faq-list">
-        <details><summary>Куда вы выезжаете?</summary><p>Работаем в Москве и Московской области. Выезд в другие города согласуем отдельно. Укажите город, дату и масштаб мероприятия, чтобы мы проверили логистику.</p></details>
+        <details><summary>Куда вы выезжаете?</summary><p>Работаем в Москве и Московской области. Выезд в другие города согласуем отдельно. Расскажите по телефону или в Telegram, когда и где пройдёт мероприятие и сколько будет гостей.</p></details>
         <details><summary>Что потребуется от площадки?</summary><p>Нужно уточнить место для стойки, доступ к воде и розеткам, время заезда и маршрут разгрузки. Размеры стойки и требования к подключению согласуем с площадкой.</p></details>
         <details><summary>Кто привезёт посуду и лёд?</summary><p>Мы можем включить их в смету. Если часть посуды уже есть на площадке, уточним количество и виды бокалов.</p></details>
-        <details><summary>Можно заказать полностью безалкогольный бар?</summary><p>Да. Выберите безалкогольное меню в заявке и отметьте понравившиеся напитки.</p></details>
-        <details><summary>Что делать, если дата или адрес ещё неизвестны?</summary><p>Выберите «Дата уточняется». Для предварительной сметы достаточно региона и населённого пункта. Точный адрес можно сообщить позже.</p></details>
+        <details><summary>Можно заказать полностью безалкогольный бар?</summary><p>Да. В разделе «Пример меню» включите фильтр «Только без алкоголя». Скажите нам, какие вкусы вам понравились.</p></details>
+        <details><summary>Что делать, если дата или адрес ещё неизвестны?</summary><p>Назовите город и примерное число гостей. Дату и точный адрес можно согласовать позже.</p></details>
         <details><summary>Как подтвердить или перенести дату?</summary><p>Менеджер подтвердит дату отдельно. При переносе свяжитесь с ним, чтобы проверить доступность команды на новый день и условия переноса по договору.</p></details>
         <details><summary>От чего зависит стоимость?</summary><p>От меню, числа гостей, продолжительности работы и маршрута. Оформление и дополнительные стойки считаем отдельно.</p><a class="textlink" href="#price">Посмотреть состав сметы <i data-icon="up"></i></a></details>
       </div>
     </section>
-    <section class="wrap section split" id="brief">
-      <div><h2>Получить расчёт</h2><p>Дату мероприятия менеджер подтверждает отдельно.</p>
-        <p class="demo">Прототип. Используйте тестовые данные. Заявка никуда не отправляется.</p>
-        <div class="docs"></div>
+    <section class="wrap section contacts" id="contacts" aria-labelledby="contact-title">
+      <span id="brief" aria-hidden="true"></span>
+      <h2 class="center" id="contact-title">Связаться с нами</h2>
+      <p>Для расчёта стоимости напишите нам в Telegram или позвоните. Подскажите город, примерную дату и число гостей.</p>
+      <div class="actions">
+        <a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>@mixxxiko</a>
+        <a class="outline call" href="tel:+79939191383" aria-label="Позвонить по номеру 8 993 919-13-83"><i data-icon="phone"></i>8 993 919-13-83</a>
       </div>
-      <form class="paper" autocomplete="off" novalidate>
-        <div id="first">
-          <small>Шаг 1 из 2</small><h3 tabindex="-1">О мероприятии</h3>
-          <label>Событие<select id="type"><option value="">Пока выбираю</option></select></label>
-          <label>Регион<select id="region"><option>Москва</option><option>Московская область</option><option>Другой город</option></select></label>
-          <label hidden>Населённый пункт<input id="city" maxlength="95" placeholder="Например, Истра"></label>
-          <div class="pair">
-            <label>Дата<input type="date" id="date"></label>
-            <label>Число гостей<input id="guests" type="text" inputmode="numeric" placeholder="Например, 80" maxlength="7"></label>
-          </div>
-          <label class="check"><input type="checkbox" id="later">Дата уточняется</label>
-          <div id="picks"></div>
-          <details id="extras"><summary>Дополнительные пожелания</summary>
-            <div id="options"></div>
-            <label>Площадка, часы работы и другие детали<textarea id="notes" rows="3" maxlength="800"></textarea></label>
-          </details>
-          <button type="submit" class="btn">Далее <i data-icon="right"></i></button>
-        </div>
-        <div id="second" hidden>
-          <small>Шаг 2 из 2</small><h3 tabindex="-1">Связь и проверка</h3>
-          <div id="review"></div>
-          <button id="back" class="textlink" type="button">Изменить</button>
-          <label>Способ связи<select id="channel"><option>Телефон</option><option>Telegram</option><option>Электронная почта</option></select></label>
-          <label><span id="contact-name">Телефон</span><input id="contact" maxlength="150" type="tel" placeholder="+7 000 000-00-00"></label>
-          <div class="check agreement"><input type="checkbox" id="agree" aria-label="Я даю согласие на обработку персональных данных"><span><label for="agree">Я даю </label><button type="button" class="textlink" data-doc="consent">согласие на обработку персональных данных</button></span></div>
-          <button class="btn" type="submit">Проверить заявку <i data-icon="right"></i></button>
-        </div>
-        <div id="done" hidden><h3 tabindex="-1">Заявка проверена</h3><p>Это демонстрация. Данные не отправлены, дата не забронирована.</p><button class="btn" type="button" id="reset">Начать заново</button></div>
-        <div role="alert" id="error"></div>
-      </form>
+      <p class="privacy"><strong>Мы не собираем персональные данные через сайт.</strong>
+        <span>На сайте нет форм и аналитики. Хостинг GitHub Pages сохраняет IP-адреса посетителей в целях безопасности. Переписка ведётся в Telegram.</span>
+      </p>
     </section>
   </main>
   <footer class="wrap"></footer>

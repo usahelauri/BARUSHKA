@@ -4,6 +4,8 @@ const $$ = s => [...document.querySelectorAll(s)];
 const about = document.body.classList.contains('about');
 const home = about ? 'index.html' : '';
 const icons = {
+  tg:'<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M21.98 3.34c.53.47.25 1.84.05 2.98L19.6 20c-.15.85-.92 1.35-1.76.85l-6.57-4.46c-.91-.61-.82-1.2-.17-1.83l6.1-5.92c.77-.78.43-1.07-.43-.5L8.3 13.77c-.57.37-1.13.4-1.92.16L1.8 12.47c-1.22-.38-1.06-1.24.05-1.68L19.7 3.23c.95-.4 1.86-.46 2.28.11Z"/>',
+  phone:'<path d="M6.7 3H4a2 2 0 0 0-2 2c.7 8.5 8.5 16.3 17 17a2 2 0 0 0 2-2v-3a1.8 1.8 0 0 0-1.5-1.8l-3.1-.7a2 2 0 0 0-1.9.55l-1.4 1.4a15 15 0 0 1-5.6-5.6l1.4-1.4a2 2 0 0 0 .55-1.9L8.6 4.5A2 2 0 0 0 6.7 3Z"/>',
   pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
   up:'<path d="M5 19 19 5M5 5h14v14"/>',
   right:'<path d="M3 12h18m-8-8 8 8-8 8"/>',
@@ -32,26 +34,12 @@ const menu = [
   ['Малина и базилик','Малина, базилик, лимон, содовая',true,'Подача с малиной и базиликом'],
   ['Маракуйя и лайм','Маракуйя, лайм, ваниль, ром',false,'Коктейль в креманке']
 ];
-const optionNames = ['Безалкогольное меню','Оформление стойки','Печать меню','Дополнительная стойка'];
 const keys = Object.keys(scenarios);
-const defaults = () => ({type:'corporate', drinks:[], options:[], project:''});
-let state = defaults();
-try {
-  const saved = JSON.parse(sessionStorage.getItem('bar-selection'));
-  if(saved) {
-    for(const key of ['type','project']) if(saved[key]==='' || keys.includes(saved[key])) state[key] = saved[key];
-    state.drinks = menu.map((_,i)=>i).filter(i=>saved.drinks.includes(i));
-    state.options = optionNames.filter(name=>saved.options.includes(name));
-  }
-} catch {}
-function save() {
-  // Only public catalog identifiers are carried across pages.
-  try {sessionStorage.setItem('bar-selection', JSON.stringify(state));} catch {}
-}
+let currentEvent = 'corporate';
 const logo = `<a class="logo" href="index.html" aria-label="Шипучий бар, главная"><img src="assets/glass.svg" alt=""><span>Шипучий<br>бар</span></a>`;
 $('header').innerHTML = `<div class="wrap bar">${logo}
   <nav id="nav"><a href="${home}#events">События</a><a href="${home}#menu">Меню</a><a href="${home}#price">Смета</a><a href="${home}#faq">Вопросы</a><a href="about.html" ${about?'aria-current="page"':''}>О нас и работы</a></nav>
-  <a class="outline" href="${home}#brief">Получить расчёт ${icon('up')}</a>
+  <div class="quick"><a class="outline call" href="tel:+79939191383" aria-label="Позвонить по номеру 8 993 919-13-83"><i data-icon="phone"></i>8 993 919-13-83</a><a class="round tg-icon" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @mixxxiko"><i data-icon="tg"></i></a></div>
   <button class="round mobile" aria-controls="nav" aria-expanded="false" aria-label="Меню сайта">${icon('menu')}</button></div>`;
 const toggle = $('.mobile');
 function nav(open){
@@ -62,27 +50,26 @@ function nav(open){
 toggle.onclick=()=>nav(!$('#nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.composedPath().includes(toggle) && $('#nav').classList.contains('open')) nav(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('#nav').classList.contains('open')){nav(false);toggle.focus()}});
-const docs = '<button type="button" class="textlink" data-doc="policy">Политика обработки персональных данных</button><button type="button" class="textlink" data-doc="consent">Согласие на обработку данных</button>';
-$('footer').innerHTML = `${logo}<div class="docs"></div><a class="textlink" href="#top">Наверх ↑</a>`;
-$$('.docs').forEach(el=>el.innerHTML=docs);
-document.body.insertAdjacentHTML('beforeend', `<dialog aria-labelledby="doc-title"><button class="round" aria-label="Закрыть">${icon('close')}</button><small>Проект документа</small><h3 id="doc-title"></h3><p></p><p>До запуска необходимо указать оператора, контакты для обращений, сроки обработки и порядок удаления данных.</p></dialog>
-  <a class="btn sticky" hidden href="${home}#brief">Получить расчёт ${icon('up')}</a>`);
-const dialog=$('dialog');
-dialog.querySelector('button').onclick=()=>dialog.close();
-$$('[data-doc]').forEach(button=>button.onclick=()=>{
-  const consent = button.dataset.doc==='consent';
-  $('#doc-title').textContent=consent?'Согласие на обработку персональных данных':'Политика обработки персональных данных';
-  $('dialog p').textContent=consent?'Здесь будет отдельное согласие на обработку данных мероприятия и выбранного контакта для подготовки расчёта. В прототипе отметка служит для проверки формы. Согласие не регистрируется.':'Прототип проверяет поля в открытой странице. Контакт и текст заявки не отправляются на сервер и не записываются в хранилище сайта. Во вкладке сохраняется только выбор из каталога. Аналитика и рекламные сервисы не подключены.';
-  dialog.showModal();
-});
+$('footer').innerHTML = `${logo}<a class="textlink" href="#contacts">Контакты</a><a class="textlink" href="#top">Наверх ↑</a>`;
+document.body.insertAdjacentHTML('beforeend', `<div class="sticky" hidden>
+  <a class="btn" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer">${icon('tg')}Telegram</a>
+  <a class="btn" href="tel:+79939191383">${icon('phone')}Позвонить</a>
+</div>`);
 $$('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 document.body.insertAdjacentHTML('afterbegin',`<div class="space" aria-hidden="true">${'<i></i>'.repeat(14)}${'<b></b>'.repeat(7)}</div>`);
+const dock=$('.sticky'), hero=$('.hero'), contacts=$('#contacts');
 function sticky(){
-  $('.sticky').hidden=$('.hero').getBoundingClientRect().bottom>0 || (!about && $('#brief').getBoundingClientRect().top<innerHeight) || !!document.activeElement.closest('form') || $('footer').getBoundingClientRect().top<innerHeight;
+  dock.hidden=hero.getBoundingClientRect().bottom>0 || contacts.getBoundingClientRect().top<innerHeight;
 }
-['scroll','resize','focusin','focusout'].forEach(event=>window.addEventListener(event,sticky,{passive:true}));
+['scroll','resize','pageshow'].forEach(event=>window.addEventListener(event,sticky,{passive:true}));
 sticky();
 
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function appear(el,dx=0,dy=18,delay=0){
+  if(reduced.matches || !el.animate) return;
+  el.animate([{opacity:0,translate:`${dx}px ${dy}px`},{opacity:1,translate:'0 0'}],
+    {duration:420,easing:'cubic-bezier(.22,.75,.22,1)',delay,fill:'backwards'});
+}
 const galleries={
   cover:['Стойка и команда','Коктейли крупным планом','Гости у бара'],
   team:['Команда за стойкой','Подготовка ингредиентов','Бармен в работе'],
@@ -103,6 +90,7 @@ function gallery(el, list, cover=false){
     index=(index+delta+list.length)%list.length;
     const art=cover && index===0;
     frame.innerHTML=art?'<img src="assets/pop.webp" fetchpriority="high" width="1140" height="912" alt="Комиксная иллюстрация с двумя коктейлями">':placeholder(list[index]);
+    if(delta) appear(frame.firstElementChild,delta*32,0);
     el.querySelector('.caption').innerHTML=`<small>0${index+1} / 0${list.length}</small><b>${art?'Место для фото · '+list[index]:list[index]}</b>`;
   }
   el.querySelector('.prev').onclick=()=>show(-1);
@@ -113,163 +101,65 @@ function gallery(el, list, cover=false){
 }
 $$('[data-gallery]').forEach(el=>gallery(el,galleries[el.dataset.gallery],el.dataset.gallery==='cover'));
 $('.events').innerHTML=keys.map(k=>`<button data-event="${k}">${icon(k)}${scenarios[k].name}</button>`).join('');
-const current=()=>state.type||'corporate';
-function choose(type){
-  state.type=type;
-  if(state.project!==type) state.project='';
-  save();
-  renderEvent();
-}
-function renderEvent(){
-  const key=current(), s=scenarios[key];
+function renderEvent(key,animate=false){
+  currentEvent=key;
+  const s=scenarios[key];
   $$('[data-event]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.event===key));
   $('#scenario').innerHTML=`<small>Концепция · ${s.name}</small><h3>${s.title}</h3>
     <p>${s.copy}</p><p><b>Что уточним</b><br>${s.need}</p>
-    ${about?`<a class="btn" id="similar" href="index.html#brief">Хочу похожий бар ${icon('up')}</a>`:
+    ${about?`<a class="btn" href="#contacts">Обсудить мероприятие ${icon('up')}</a>`:
     `<div class="actions"><a href="#menu" class="btn">К меню ${icon('down')}</a><a class="textlink" href="about.html#${key}">Наши работы ${icon('up')}</a></div>`}`;
   gallery($('#example'),[s.photo,s.detail]);
-  if(about) $('#similar').onclick=()=>{state.project=state.type=key;save()};
-  else {
-    $('#type').value=state.type;
-    renderMenu();
-    if(!$('#second').hidden) summary();
+  if(!about) renderMenu();
+  if(animate){
+    appear($('#scenario'));
+    appear($('#example'),18,0,50);
   }
+  sticky();
 }
 $$('[data-event]').forEach(b=>b.onclick=()=>{
-  choose(b.dataset.event);
+  if(currentEvent===b.dataset.event) return;
+  renderEvent(b.dataset.event,true);
   try { history.replaceState(null,'','#'+b.dataset.event); } catch {}
 });
 function direct(){
   const key=location.hash.slice(1);
   if(keys.includes(key)){
-    choose(key);
+    renderEvent(key);
     $('.events').closest('section').scrollIntoView({behavior:'instant'});
   }
 }
-function drinksLabel(){return state.drinks.map(id=>menu[id][0]).join(', ')}
 function renderMenu(){
-  const ids=scenarios[current()].menu.filter(id=>!$('#zero').checked||menu[id][2]);
+  const ids=scenarios[currentEvent].menu.filter(id=>!$('#zero').checked||menu[id][2]);
   $('#drinks').innerHTML=ids.map(id=>{
-    const [name,desc,zero,label]=menu[id], chosen=state.drinks.includes(id);
-    return `<article>${placeholder(label)}<small>${zero?'Без алкоголя':'С алкоголем'}</small><h3>${name}</h3><p>${desc}</p>
-      <button class="outline" data-drink="${id}" aria-pressed="${chosen}">${chosen?'Убрать из заявки −':'Добавить в заявку +'}</button></article>`;
+    const [name,desc,zero,label]=menu[id];
+    return `<article>${placeholder(label)}<small>${zero?'Без алкоголя':'С алкоголем'}</small><h3>${name}</h3><p>${desc}</p></article>`;
   }).join('');
-  $$('[data-drink]').forEach(b=>b.onclick=()=>{
-    const id=Number(b.dataset.drink);
-    state.drinks=state.drinks.includes(id)?state.drinks.filter(n=>n!==id):[...state.drinks,id];
-    if(!menu[id][2] && state.options.includes(optionNames[0])){
-      state.options=state.options.filter(x=>x!==optionNames[0]);
-      $('#option-note').textContent='';
-    }
-    save();renderMenu();
-    $(`[data-drink="${id}"]`).focus({preventScroll:true});
-  });
-  const selected=$('#selected');
-  selected.textContent=state.drinks.length?'В заявке — '+drinksLabel():'';
-  if(state.drinks.length){
-    const remove=document.createElement('button');
-    remove.type='button';
-    remove.className='textlink';
-    remove.textContent='Убрать все напитки';
-    remove.onclick=()=>{state.drinks=[];save();renderMenu()};
-    selected.append(remove);
-  }
-  $('#picks').textContent=[state.project?'Концепция «'+scenarios[state.project].title+'»':'',drinksLabel()].filter(Boolean).join(' · ');
-  $$('[data-option]').forEach(input=>input.checked=state.options.includes(input.value));
-  if(!$('#second').hidden) summary();
 }
-function moscowDate(){
-  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
-}
-function summary(){
-  const parts=[$('#type').selectedOptions[0].text,$('#region').value,$('#region').selectedIndex?$('#city').value.trim():'',
-    $('#later').checked?'Дата уточняется':$('#date').value.split('-').reverse().join('.'),
-    'Гостей — '+$('#guests').value,$('#picks').textContent,...state.options,$('#notes').value.trim()];
-  $('#review').textContent=parts.filter(Boolean).join('\n');
-}
-function setupForm(){
-  const form=$('form'), date=$('#date'), later=$('#later'), region=$('#region'), city=$('#city'), contact=$('#contact');
-  $('#type').insertAdjacentHTML('beforeend',keys.map(k=>`<option value="${k}">${scenarios[k].name}</option>`).join(''));
-  $('#type').onchange=e=>{
-    choose(e.target.value);
-    if(keys.includes(location.hash.slice(1))) history.replaceState(null,'','#brief');
-  };
-  $('#zero').onchange=renderMenu;
-  $('#zero').checked=state.options.includes(optionNames[0]);
-  $('#options').innerHTML=optionNames.map(name=>`<label class="check"><input type="checkbox" data-option value="${name}">${name}</label>`).join('')+'<div role="status" id="option-note"></div>';
-  if(state.options.length) $('#extras').open=true;
-  $('#options').onchange=()=>{
-    state.options=$$('[data-option]:checked').map(i=>i.value);
-    const count=state.drinks.length;
-    $('#zero').checked=state.options.includes(optionNames[0]);
-    if($('#zero').checked) state.drinks=state.drinks.filter(id=>menu[id][2]);
-    $('#option-note').textContent=count===state.drinks.length?'':'Алкогольные позиции убраны из заявки.';
-    save();renderMenu();
-  };
-  region.onchange=()=>{city.parentNode.hidden=!region.selectedIndex};
-  date.min=moscowDate();
-  later.onchange=()=>{date.disabled=later.checked};
-  function channel(){
-    const n=$('#channel').selectedIndex;
-    contact.value='';
-    contact.type=['tel','text','email'][n];
-    contact.placeholder=['+7 000 000-00-00','@example','test@example.org'][n];
-    $('#contact-name').textContent=['Телефон','Имя пользователя','Электронная почта'][n];
-  }
-  $('#channel').onchange=channel;
-  function clear(){
-    $('#error').textContent='';
-    form.querySelector('[aria-invalid]')?.removeAttribute('aria-invalid');
-  }
-  form.oninput=clear;
-  function error(field,message){
-    field.setAttribute('aria-invalid','true');
-    field.setAttribute('aria-describedby','error');
-    $('#error').textContent=message;
-    field.focus();
-  }
-  function step(id){
-    clear();
-    for(const k of ['first','second','done']) $('#'+k).hidden=k!==id;
-    $('#'+id+' h3').focus({preventScroll:true});
-    form.scrollIntoView({block:'start'});
-  }
-  $('#back').onclick=()=>step('first');
-  $('#reset').onclick=()=>{
-    form.reset();region.onchange();later.onchange();channel();
-    $('#zero').checked=false;$('#extras').open=false;
-    state=defaults();$('#option-note').textContent='';save();renderEvent();step('first');
-  };
-  form.onsubmit=e=>{
-    e.preventDefault();clear();
-    if(!$('#first').hidden){
-      if(region.selectedIndex&&!city.value.trim()) return error(city,'Укажите населённый пункт.');
-      if(!later.checked&&(!date.value||date.value<moscowDate()||!date.validity.valid)) return error(date,'Выберите сегодняшнюю или будущую дату либо отметьте «Дата уточняется».');
-      if(!/^[1-9]\d*$/.test($('#guests').value.trim())) return error($('#guests'),'Укажите число гостей, например 80.');
-      summary();step('second');return;
-    }
-    const value=contact.value.trim(), n=$('#channel').selectedIndex;
-    const valid=[/^\+?[\d\s()-]+$/.test(value)&&/^\d{10,15}$/.test(value.replace(/\D/g,'')),/^@?[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(value),/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)&&contact.validity.valid];
-    if(!valid[n]) return error(contact,['Введите телефон с 10–15 цифрами.','Укажите имя пользователя, например @example.','Проверьте адрес электронной почты.'][n]);
-    if(!$('#agree').checked) return error($('#agree'),'Для проверки отметьте согласие на обработку данных.');
-    form.reset();$('#review').textContent='';step('done');
-  };
-}
-if(!about)setupForm();
-renderEvent();
+if(!about) $('#zero').onchange=()=>{
+  renderMenu();
+  $$('#drinks article').forEach((el,i)=>appear(el,0,14,i*65));
+  sticky();
+};
+renderEvent(currentEvent);
 direct();
 window.addEventListener('hashchange',direct);
-window.addEventListener('pageshow', event=>{
-  if(event.persisted && !about) {
-    try {
-      const latest=JSON.parse(sessionStorage.getItem('bar-selection'));
-      if(latest && (keys.includes(latest.type)||latest.type==='')){
-        state.type=latest.type;
-        state.project=keys.includes(latest.project)?latest.project:'';
-        state.drinks=menu.map((_,i)=>i).filter(i=>latest.drinks.includes(i));
-        state.options=optionNames.filter(name=>latest.options.includes(name));
-        renderEvent();
-      }
-    } catch {}
-  }
+
+if('IntersectionObserver' in window){
+  const reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting) continue;
+      const el=entry.target;
+      reveal.unobserve(el);
+      if(el.getBoundingClientRect().top<0 || el.contains(document.activeElement)) continue;
+      if(el.matches('.events,.experience,.brands,#drinks')){
+        [...el.children].forEach((item,i)=>appear(item,0,20,i*65));
+      }else appear(el);
+    }
+  },{rootMargin:'0px 0px -3% 0px'});
+  $$('.section h2,.events,.experience,.brands,#drinks,.event-info,.estimate,.questions .gallery,.faq-list,.contacts .actions').forEach(el=>reveal.observe(el));
+}
+$$('details').forEach(el=>el.ontoggle=()=>{
+  if(el.open) appear(el.querySelector('p'),0,-8);
+  sticky();
 });

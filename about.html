@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
   <title>О нас и наши работы — Шипучий бар</title>
   <meta name="description" content="Команда Шипучего бара, опыт и примеры оформления выездных баров.">
   <link rel="icon" href="assets/glass.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="app.js?v=2"></script>
 </head>
 <body id="top" class="about">
   <header></header>
@@ -20,7 +21,7 @@
         <div class="location"><i data-icon="pin"></i>Москва и Московская область</div>
         <h1><span>О нас</span></h1>
         <p>«Шипучий бар» — команда выездного бара. Разрабатываем меню, привозим стойку и работаем на площадке.</p>
-        <div class="actions"><a class="btn" href="#works">Наши работы <i data-icon="down"></i></a></div>
+        <div class="actions"><a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>Написать в Telegram</a><a class="textlink" href="#works">Наши работы <i data-icon="down"></i></a></div>
       </div>
       <div class="feature" data-gallery="team"></div>
     </section>
@@ -37,6 +38,18 @@
       <p>Пока здесь концепции. Фотографии мероприятий и описание выполненных работ добавим позже.</p>
       <div class="events" role="group" aria-label="Выберите проект"></div>
       <div class="split event-info"><div id="example"></div><div id="scenario"></div></div>
+    </section>
+    <section class="wrap section contacts" id="contacts" aria-labelledby="contact-title">
+      <span id="brief" aria-hidden="true"></span>
+      <h2 class="center" id="contact-title">Связаться с нами</h2>
+      <p>Для расчёта стоимости напишите нам в Telegram или позвоните. Подскажите город, примерную дату и число гостей.</p>
+      <div class="actions">
+        <a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>@mixxxiko</a>
+        <a class="outline call" href="tel:+79939191383" aria-label="Позвонить по номеру 8 993 919-13-83"><i data-icon="phone"></i>8 993 919-13-83</a>
+      </div>
+      <p class="privacy"><strong>Мы не собираем персональные данные через сайт.</strong>
+        <span>На сайте нет форм и аналитики. Хостинг GitHub Pages сохраняет IP-адреса посетителей в целях безопасности. Переписка ведётся в Telegram.</span>
+      </p>
     </section>
   </main>
   <footer class="wrap"></footer>
