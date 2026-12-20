@@ -250,7 +250,6 @@ if(art){
   const streams=[...art.querySelectorAll('.stream')], garnish=art.querySelector('.garnish');
   const unit=x=>Math.max(0,Math.min(1,x));
   const shaker=art.querySelector('.shaker'), fizz=art.querySelector('.fizz');
-  const duration=9000;
   const smooth=x=>x*x*(3-2*x);
   let lastProgress;
   function paint(p){
@@ -269,7 +268,7 @@ if(art){
     fizz.setAttribute('opacity',unit(pour*3));
     fizz.setAttribute('transform',`translate(0 ${30*(1-pour)})`);
     const start=unit((p-.25)/.07), end=unit((p-.775)/.056);
-    const length=335-178*pour;
+    const length=Math.min(335,361-213*pour);
     const visible=length*(start-end);
     for(const line of streams){
       line.setAttribute('stroke-dasharray',`${Math.max(0,visible)} 500`);
@@ -280,32 +279,30 @@ if(art){
     garnish.setAttribute('transform',`translate(${60*(1-finish)} ${-110*(1-finish)}) rotate(${110*finish}) scale(${finish})`);
   }
 
-  let playing=false, previous=null, elapsed=0, frame;
-  function tick(time){
-    if(!playing || !art.isConnected)return;
-    if(previous!==null)elapsed+=Math.min(100,time-previous);
-    previous=time;
-    paint(unit(elapsed/duration));
-    if(elapsed<duration)frame=requestAnimationFrame(tick);
-  }
+  // Измеряем неподвижную в разметке колонку, а не закреплённый внутри неё SVG.
+  const glass=art.querySelector('svg');
   function updateScene(){
-    const rect=art.getBoundingClientRect();
-    const seen=Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top);
-    if(reduced.matches || seen<=0 || (!playing && seen<Math.min(rect.height,innerHeight)*.32)){
-      if(playing)cancelAnimationFrame(frame);
-      playing=false;
-      paint(reduced.matches?1:0);
-    }else if(!playing){
-      paint(0);
-      playing=true;
-      previous=null;
-      elapsed=0;
-      frame=requestAnimationFrame(tick);
-    }
+    if(reduced.matches){paint(1);return}
+    const track=art.getBoundingClientRect();
+    const height=glass.getBoundingClientRect().height;
+    // Начало, когда в кадре уже видна чаша. Лайм появляется до ухода шейкера.
+    const start=Math.min(innerHeight*.72,innerHeight-height*.55);
+    const distance=Math.max(1,start+track.height-height-16);
+    paint(unit((start-track.top)/distance));
   }
-  reduced.addEventListener?.('change',updateScene);
-  window.addEventListener('resize',updateScene);
-  window.addEventListener('scroll',updateScene,{passive:true});
-  window.addEventListener('pageshow',updateScene);
+  let pending=false;
+  function refresh(){
+    if(pending)return;
+    pending=true;
+    requestAnimationFrame(()=>{
+      pending=false;
+      if(art.isConnected)updateScene();
+    });
+  }
+  reduced.addEventListener?.('change',refresh);
+  window.addEventListener('resize',refresh);
+  window.addEventListener('scroll',refresh,{passive:true});
+  window.addEventListener('pageshow',refresh);
+  document.fonts?.ready.then(refresh);
   updateScene();
 }
