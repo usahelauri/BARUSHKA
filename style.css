@@ -564,12 +564,17 @@ footer.wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 @media(max-width:359px){
   .sticky .btn{font-size:13px;padding-inline:9px}
 }
-/* На широком экране кнопки занимают только боковое поле. */
-@media(min-width:1151px){
-  .sticky:not([hidden]){right:clamp(10px,1.35vw,25px);bottom:7vh;flex-direction:column;gap:12px}
-  .sticky .btn{width:46px;padding:13px 0;flex-direction:column;gap:5px}
-  .sticky .to-nav{flex-direction:column;gap:8px}
-  .sticky .to-nav span{writing-mode:vertical-rl;transform:rotate(180deg)}
-  .sticky .dock-tg{font-size:13px;padding-block:10px;gap:3px}
-  .sticky .dock-tg .icon{width:20px;height:20px}
+
+/* Реквизиты */
+.registration{display:flex;flex-wrap:wrap;gap:3px 20px;font-variant-numeric:tabular-nums}
+.registration span{white-space:nowrap}
+.business-email{display:block;width:fit-content;max-width:100%;margin-top:5px;padding:7px 0;font-weight:700}
+.business-email:hover{color:var(--lime);text-decoration:underline;text-underline-offset:4px}
+.business-email+.get-details{padding-top:2px}
+
+/* Обе кнопки читаются горизонтально на всех экранах. */
+.sticky .to-nav{flex-direction:row;white-space:nowrap}
+@media(min-width:721px){
+  .sticky:not([hidden]){bottom:16px;right:18px;gap:8px}
+  .sticky .btn{font-size:14px;padding:11px 15px}
 }

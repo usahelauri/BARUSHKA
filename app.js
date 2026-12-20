@@ -220,15 +220,15 @@ if(art){
       <g transform="translate(214 355) rotate(24) scale(.93)"><g class="rock">${ice}</g></g>
       <g transform="translate(274 296) rotate(-23) scale(.93)"><g class="rock">${ice}</g></g>
       <g transform="translate(207 262) rotate(-5) scale(.7)"><g class="rock">${ice}</g></g>
-      <g stroke-width="3" fill="#ffb5d3">
+      <g class="fizz" stroke-width="3" fill="#ffb5d3">
         <circle cx="205" cy="310" r="6"/><circle cx="290" cy="382" r="9"/><circle cx="270" cy="363" r="4"/><circle cx="269" cy="401" r="5"/>
       </g>
     </g>
     <path d="M145 215H344" stroke-width="12"/>
     <path d="M166 243 179 355M183 375l1 9" stroke="#fff" stroke-width="10"/>
     <path d="M207 440h78" stroke-width="3"/>
-    <path class="stream" d="M207 130Q245 125 246 165L248 263" stroke="#190a2e" stroke-width="17"/>
-    <path class="stream" d="M207 130Q245 125 246 165L248 263" stroke="#ff78a6" stroke-width="9"/>
+    <path class="stream" d="M207 130Q245 125 246 165L248 445" stroke="#190a2e" stroke-width="17"/>
+    <path class="stream" d="M207 130Q245 125 246 165L248 445" stroke="#ff78a6" stroke-width="9"/>
     <g class="shaker"><g transform="translate(209 130) rotate(-66)">
       <path d="M-48-175H48L59-50H-59Z" fill="#51e9db" stroke-width="7"/>
       <path d="M18-171H46L57-52H27Z" fill="#4785e7" stroke="none"/>
@@ -249,30 +249,63 @@ if(art){
   const rocks=[...art.querySelectorAll('.rock')], juice=art.querySelector('.juice');
   const streams=[...art.querySelectorAll('.stream')], garnish=art.querySelector('.garnish');
   const unit=x=>Math.max(0,Math.min(1,x));
-  function mix(){
-    const rect=art.getBoundingClientRect();
-    const progress=reduced.matches?1:unit((innerHeight-rect.top)/(Math.min(innerHeight,rect.height)*.97));
-    if(last===progress)return;
-    last=progress;
-    rocks.forEach((rock,i)=>rock.setAttribute('transform',`translate(0 ${-320*(1-unit((progress-i*.09)*3.9)**2)})`));
-    juice.setAttribute('transform',`translate(0 ${213*(1-unit((progress-.32)*1.8))})`);
+  const shaker=art.querySelector('.shaker'), fizz=art.querySelector('.fizz');
+  const duration=9000;
+  const smooth=x=>x*x*(3-2*x);
+  let lastProgress;
+  function paint(p){
+    if(p===lastProgress)return;
+    lastProgress=p;
+    // Лёд, наклон шейкера, налив и украшение. Каждый этап занимает часть общей сцены.
+    rocks.forEach((rock,i)=>{
+      const fall=unit((p-i*.079)/.16);
+      const bounce=Math.sin(Math.PI*unit((p-i*.079-.16)/.043));
+      rock.setAttribute('transform',`translate(0 ${-320*(1-fall*fall)-7*bounce})`);
+    });
+    const tilt=smooth(unit((p-.14)/.14))-smooth(unit((p-.805)/.13));
+    shaker.setAttribute('transform',`rotate(${-12*(1-tilt)} 209 130)`);
+    const pour=unit((p-.315)/.46);
+    juice.setAttribute('transform',`translate(0 ${213*(1-pour)})`);
+    fizz.setAttribute('opacity',unit(pour*3));
+    fizz.setAttribute('transform',`translate(0 ${30*(1-pour)})`);
+    const start=unit((p-.25)/.07), end=unit((p-.775)/.056);
+    const length=335-178*pour;
+    const visible=length*(start-end);
     for(const line of streams){
-      line.setAttribute('stroke-dasharray','160');
-      line.setAttribute('stroke-dashoffset',160*(1-unit((progress-.23)*6)-unit((progress-.73)*7)));
-      line.setAttribute('opacity',progress>.23&&progress<.88?1:0);
+      line.setAttribute('stroke-dasharray',`${Math.max(0,visible)} 500`);
+      line.setAttribute('stroke-dashoffset',-length*end);
+      line.setAttribute('opacity',visible>0?1:0);
     }
-    const finish=unit((progress-.68)*3.4);
+    const finish=smooth(unit((p-.82)/.17));
     garnish.setAttribute('transform',`translate(${60*(1-finish)} ${-110*(1-finish)}) rotate(${110*finish}) scale(${finish})`);
   }
-  let pending=false, last;
-  function refresh(){
-    if(pending)return;
-    pending=true;
-    requestAnimationFrame(()=>{pending=false;mix()});
+
+  let playing=false, previous=null, elapsed=0, frame;
+  function tick(time){
+    if(!playing || !art.isConnected)return;
+    if(previous!==null)elapsed+=Math.min(100,time-previous);
+    previous=time;
+    paint(unit(elapsed/duration));
+    if(elapsed<duration)frame=requestAnimationFrame(tick);
   }
-  reduced.addEventListener?.('change',refresh);
-  window.addEventListener('resize',refresh);
-  window.addEventListener('scroll',refresh,{passive:true});
-  window.addEventListener('pageshow',refresh);
-  mix();
+  function updateScene(){
+    const rect=art.getBoundingClientRect();
+    const seen=Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top);
+    if(reduced.matches || seen<=0 || (!playing && seen<Math.min(rect.height,innerHeight)*.32)){
+      if(playing)cancelAnimationFrame(frame);
+      playing=false;
+      paint(reduced.matches?1:0);
+    }else if(!playing){
+      paint(0);
+      playing=true;
+      previous=null;
+      elapsed=0;
+      frame=requestAnimationFrame(tick);
+    }
+  }
+  reduced.addEventListener?.('change',updateScene);
+  window.addEventListener('resize',updateScene);
+  window.addEventListener('scroll',updateScene,{passive:true});
+  window.addEventListener('pageshow',updateScene);
+  updateScene();
 }
