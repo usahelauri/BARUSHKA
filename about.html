@@ -10,8 +10,8 @@
   <title>О нас и наши работы — Шипучий бар</title>
   <meta name="description" content="Команда Шипучего бара, опыт и примеры оформления выездных баров.">
   <link rel="icon" href="assets/glass.svg">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script defer src="app.js?v=5"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script defer src="app.js?v=6"></script>
 </head>
 <body id="top" class="about">
   <header></header>
@@ -20,8 +20,8 @@
       <div class="intro">
         <div class="location"><i data-icon="pin"></i>Москва и Московская область</div>
         <h1><span>Кто мы</span></h1>
-        <p>«Шипучий бар» — команда выездного бара. Разрабатываем меню, привозим стойку и работаем на площадке.</p>
-        <div class="actions"><a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>Написать в Telegram</a><a class="textlink" href="#works">Наши работы <i data-icon="down"></i></a></div>
+        <p>Организуем выездные бары для мероприятий. Помогаем ресторанам запускать бар и управлять его работой.</p>
+        <div class="actions"><a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>Написать в Telegram</a><a class="textlink" href="#portfolio">Наш опыт <i data-icon="down"></i></a></div>
       </div>
       <div class="feature" data-gallery="team"></div>
     </section>
@@ -31,31 +31,42 @@
         <section class="founder">
           <div class="photo"><i data-icon="camera"></i><span>Место для фото</span><strong>Дата Зухбая</strong></div>
           <div>
-            <h3>Дата Зухбая</h3>
-            <p>Отвечает за исполнение заказов. Координирует подготовку бара, выезд команды и работу на площадке.</p>
+            <small>Организация выезда</small><h3>Дата Зухбая</h3>
+            <p>Отвечает за выполнение заказа. Координирует подготовку, выезд и работу команды на площадке.</p>
+            <p><b>12 лет в барной индустрии.</b> Из них пять лет курирует бары, участвует в запуске заведений, контролирует себестоимость и отрабатывает с командой вкус и подачу напитков.</p>
           </div>
         </section>
         <section class="founder">
-          <div class="photo"><i data-icon="camera"></i><span>Место для фото</span><strong>Михаил</strong></div>
+          <div class="photo"><i data-icon="camera"></i><span>Место для фото</span><strong>Михаил Дмитриевич</strong></div>
           <div>
-            <h3>Михаил</h3>
-            <p>Согласует с заказчиком состав услуг, смету и условия договора.</p>
+            <small>Коммерческие вопросы</small><h3>Михаил Дмитриевич</h3>
+            <p>Согласует с заказчиком состав услуг, смету и условия договора. Берётся за отдельные проекты, от запуска бара до обновления меню.</p>
+            <p><b>7 лет в барной индустрии.</b> Из них три года работал операционным бар-менеджером сети. Курировал бары в заведениях разных форматов, от casual и fashion до премиальных ресторанов.</p>
           </div>
         </section>
       </div>
     </section>
-    <section class="wrap section">
+    <section class="wrap section" id="portfolio">
       <h2>Наш опыт</h2>
-      <div class="grid experience">
-        <section><h3>Барная команда</h3><p>Здесь будут имена, роли и опыт участников команды.</p></section>
-        <section><h3>Разработка меню</h3><p>Здесь покажем авторские рецепты и примеры коктейльных карт.</p></section>
-        <section><h3>Мероприятия</h3><p>Здесь укажем площадки, число гостей и состав смены на реальных проектах.</p></section>
+      <div class="portfolio">
+        <div>
+          <h3>Коктейльные карты</h3>
+          <p>Подбираем вкусы под концепцию ресторана, прорабатываем рецепты и рассчитываем себестоимость каждой позиции.</p>
+          <div data-gallery="cards"></div>
+        </div>
+        <div>
+          <h3>Мероприятия</h3>
+          <p>Продумываем, где разместить бар и как встретить гостей. Готовим команду к самой загруженной части программы.</p>
+          <div data-gallery="events"></div>
+        </div>
       </div>
+      <!-- Размещать только согласованные отзывы. Убрать hidden после добавления первого. -->
+      <section id="reviews" hidden><h2>Отзывы заказчиков</h2></section>
     </section>
     <section class="wrap section" id="works">
-      <h2>Наши работы</h2>
-      <p>Пока здесь концепции. Фотографии мероприятий и описание выполненных работ добавим позже.</p>
-      <div class="events" role="group" aria-label="Выберите проект"></div>
+      <h2>Концепции мероприятий</h2>
+      <p>Выберите формат, чтобы посмотреть, как мы организуем работу бара.</p>
+      <div class="events" role="group" aria-label="Формат мероприятия"></div>
       <div class="split event-info"><div id="example"></div><div id="scenario"></div></div>
     </section>
     <section class="wrap section contacts" id="contacts" aria-labelledby="contact-title">

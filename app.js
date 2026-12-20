@@ -17,28 +17,33 @@ const icons = {
   private:'<path d="M3 21 7 7l10 10ZM6 12l6 6m-7-2 3 3m4-11c3-2 0-6 3-6m1 10c3-4 5 1 6-2M6 2l1 1m11 2 2-1m1 12 1 1"/>',
   brand:'<path d="M3 9h6l10-5v16L9 15H3ZM9 9v6m-4 0 2 6h4l-2-6m13-5v4"/>',
   menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+  recipe:'<path d="M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 3v18m4-13h5m-5 4h5m-5 4h3"/>',
+  stamp:'<path d="M3 9h18l-9 9Zm9 9v4m-4 0h8M13 9a5 5 0 1 1 5 5M5 3v3M3.5 4.5h3"/>',
+  cup:'<path d="M3 9h14v4a7 7 0 0 1-14 0ZM17 10h2a3 3 0 0 1 0 6h-3M2 21h18M8 6c2-2-2-2 0-4m5 4c2-2-2-2 0-4"/>',
+  tools:'<path d="M2 7h12l-2 14H4ZM2 7l2-3h8l2 3M6 4V2h4v2m6 5h6l-3 6 3 6h-6l3-6ZM6 10l.5 6"/>',
   close:'<path d="m5 5 14 14m0-14L5 19"/>'
 };
 function icon(key) {
   return `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
 }
 const scenarios = {
-  corporate: {name:'Корпоратив', title:'Встреча гостей', copy:'Если гости приходят одновременно, заранее подготовим первую подачу. Число барменов и стоек подберём под программу вечера.', need:'Время заезда, общий перерыв и требования к документам.', photo:'Стойка в зале', detail:'Подача в перерыве', menu:[0,1,2]},
-  wedding: {name:'Свадьба', title:'Меню для пары', copy:'Подберём два напитка по вкусам пары и безалкогольную версию. Согласуем бокалы и оформление с декоратором.',need:'Время церемонии и ужина, любимые вкусы и цвета.',photo:'Бар у места церемонии',detail:'Бокалы и сервировка',menu:[2,0,3]},
-  private: {name:'Частный вечер', title:'Компактная стойка',copy:'Посмотрим, где удобнее поставить бар дома, в саду или в зале. Заранее обсудим место для льда и мойки посуды.',need:'Размеры рабочей зоны, доступ в помещение и время окончания.',photo:'Стойка на террасе',detail:'Коктейли на подносе',menu:[3,2,1]},
-  brand: {name:'Презентация', title:'Бар для презентации', copy:'Предложим подачу в цветах бренда. Макеты стойки и меню согласуем до печати. Для пиковых часов рассчитаем число точек выдачи.',need:'Фирменные цвета, поток гостей и срок согласования макетов.',photo:'Оформление стойки',detail:'Напитки в цветах бренда',menu:[1,3,0]}
+  corporate: {plan:'До начала общего перерыва распределим роли. Один бармен займётся первой подачей, остальные будут готовить следующие порции. Если программа меняется, скорректируем время подачи вместе с организатором.', name:'Корпоратив', title:'Встреча гостей', copy:'Если гости приходят одновременно, заранее подготовим первую подачу. Число барменов и точек подачи подберём под программу вечера.', need:'Время заезда, общий перерыв и требования к документам.', photo:'Стойка в зале', detail:'Подача в перерыве', menu:[0,1,2]},
+  wedding: {plan:'Для встречи гостей подберём пару напитков, например малину с базиликом и грушу с шалфеем. На дегустации согласуем вкусы, а с декоратором обсудим цвет бокалов и оформление меню.', name:'Свадьба', title:'Меню для пары', copy:'Подберём два коктейля по вкусам пары. Согласуем бокалы и оформление с декоратором.',need:'Время церемонии и ужина, любимые вкусы и цвета.',photo:'Бар у места церемонии',detail:'Бокалы и сервировка',menu:[2,0,3]},
+  private: {plan:'Если на террасе есть удобный стол, организуем рабочую зону на нём. Расставим посуду и ингредиенты так, чтобы у гостей оставался свободный проход.', name:'Частный вечер', title:'Бар дома или в саду',copy:'Посмотрим, где удобнее поставить бар дома, в саду или в зале. Заранее обсудим место для льда и мойки посуды.',need:'Размеры рабочей зоны, доступ в помещение и время окончания.',photo:'Стойка на террасе',detail:'Коктейли на подносе',menu:[3,2,1]},
+  brand: {plan:'Подберём ингредиенты в цветах бренда, нанесём логотип на съедобный декор и подготовим образец подачи. Согласуем макет до печати всей партии.', name:'Презентация', title:'Бар для презентации', copy:'Предложим подачу в цветах бренда. Макеты стойки и меню согласуем до печати. Для пиковых часов рассчитаем число точек выдачи.',need:'Фирменные цвета, поток гостей и срок согласования макетов.',photo:'Оформление стойки',detail:'Напитки в цветах бренда',menu:[1,3,0]}
 };
 const menu = [
-  ['Груша и шалфей','Груша, лимон, шалфей, содовая',true,'Груша в высоком бокале'],
-  ['Грейпфрут и розмарин','Грейпфрут, лайм, розмарин, джин',false,'Бокал с веточкой розмарина'],
-  ['Малина и базилик','Малина, базилик, лимон, содовая',true,'Подача с малиной и базиликом'],
-  ['Маракуйя и лайм','Маракуйя, лайм, ваниль, ром',false,'Коктейль в креманке']
+  ['Груша и шалфей','Груша, лимон, шалфей, содовая','Травяной','Груша в высоком бокале'],
+  ['Грейпфрут и розмарин','Грейпфрут, лайм, розмарин','Цитрусовый','Бокал с веточкой розмарина'],
+  ['Малина и базилик','Малина, базилик, лимон, содовая','Ягодный','Подача с малиной и базиликом'],
+  ['Маракуйя и лайм','Маракуйя, лайм, ваниль','Тропический','Коктейль в креманке']
 ];
 const keys = Object.keys(scenarios);
 let currentEvent = 'corporate';
-const logo = `<a class="logo" href="index.html" aria-label="Шипучий бар, главная"><img src="assets/glass.svg" alt=""><span>Шипучий<br>бар</span></a>`;
+const mark = `<img src="assets/glass.svg" alt=""><span>Шипучий<br>бар</span>`;
+const logo = `<a class="logo" href="index.html" aria-label="Шипучий бар, главная">${mark}</a>`;
 $('header').innerHTML = `<div class="wrap bar">${logo}
-  <nav id="nav"><a href="${home}#events">События</a><a href="${home}#menu">Меню</a><a href="${home}#price">Смета</a><a href="${home}#faq">Вопросы</a><a href="about.html" ${about?'aria-current="page"':''}>О нас и работы</a></nav>
+  <nav id="nav"><a href="${home}#events">События</a><a href="${home}#menu">Меню</a><a href="${home}#services">Услуги</a><a href="${home}#price">Стоимость</a><a href="${home}#faq">Вопросы</a><a href="about.html" ${about?'aria-current="page"':''}>О нас</a></nav>
   <div class="quick"><a class="outline call" href="tel:+79939191383" aria-label="Позвонить по номеру 8 993 919-13-83"><i data-icon="phone"></i>8 993 919-13-83</a><a class="round tg-icon" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @mixxxiko"><i data-icon="tg"></i></a></div>
   <button class="round mobile" aria-controls="nav" aria-expanded="false" aria-label="Меню сайта">${icon('menu')}</button></div>`;
 const toggle = $('.mobile');
@@ -71,6 +76,8 @@ function appear(el,dx=0,dy=18,delay=0){
 }
 const galleries={
   cover:['Стойка и команда','Коктейли крупным планом','Гости у бара'],
+  cards:['Разворот коктейльной карты','Напиток и его описание в меню','Сезонная карта'],
+  events:['Выездной бар на мероприятии','Работа команды во время подачи','Сервировка для гостей'],
   team:['Команда за стойкой','Подготовка ингредиентов','Бармен в работе'],
   details:['Наша посуда','Барный инвентарь','Стойка на площадке']
 };
@@ -105,9 +112,9 @@ function renderEvent(key,animate=false){
   const s=scenarios[key];
   $$('[data-event]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.event===key));
   $('#scenario').innerHTML=`<small>Концепция · ${s.name}</small><h3>${s.title}</h3>
-    <p>${s.copy}</p><p><b>Что уточним</b><br>${s.need}</p>
+    <p>${about?s.plan:s.copy}</p><p><b>Что уточним</b><br>${s.need}</p>
     ${about?`<a class="btn" href="#contacts">Обсудить мероприятие ${icon('up')}</a>`:
-    `<div class="actions"><a href="#menu" class="btn">К меню ${icon('down')}</a><a class="textlink" href="about.html#${key}">Наши работы ${icon('up')}</a></div>`}`;
+    `<div class="actions"><a href="#menu" class="btn">К меню ${icon('down')}</a><a class="textlink" href="about.html#${key}">Как это выглядит ${icon('up')}</a></div>`}`;
   gallery($('#example'),[s.photo,s.detail]);
   if(!about) renderMenu();
   if(animate){
@@ -129,17 +136,11 @@ function direct(){
   }
 }
 function renderMenu(){
-  const ids=scenarios[currentEvent].menu.filter(id=>!$('#zero').checked||menu[id][2]);
-  $('#drinks').innerHTML=ids.map(id=>{
-    const [name,desc,zero,label]=menu[id];
-    return `<article>${placeholder(label)}<small>${zero?'Без алкоголя':'С алкоголем'}</small><h3>${name}</h3><p>${desc}</p></article>`;
+  $('#drinks').innerHTML=scenarios[currentEvent].menu.map(id=>{
+    const [name,desc,taste,label]=menu[id];
+    return `<article>${placeholder(label)}<small>${taste}</small><h3>${name}</h3><p>${desc}</p></article>`;
   }).join('');
 }
-if(!about) $('#zero').onchange=()=>{
-  renderMenu();
-  $$('#drinks article').forEach((el,i)=>appear(el,0,14,i*65));
-  sticky();
-};
 renderEvent(currentEvent);
 direct();
 window.addEventListener('hashchange',direct);
@@ -151,14 +152,118 @@ if('IntersectionObserver' in window){
       const el=entry.target;
       reveal.unobserve(el);
       if(el.getBoundingClientRect().top<0 || el.contains(document.activeElement)) continue;
-      if(el.matches('.events,.experience,.brands,.founders,#drinks')){
+      if(el.matches('.events,.portfolio,.brands,.founders,#drinks')){
         [...el.children].forEach((item,i)=>appear(item,0,20,i*65));
       }else appear(el);
     }
   },{rootMargin:'0px 0px -3% 0px'});
-  $$('.section h2,.events,.experience,.brands,.founders,#drinks,.event-info,.estimate,.questions .gallery,.faq-list,.contacts .actions').forEach(el=>reveal.observe(el));
+  $$('.section h2,.events,.portfolio,.brands,.founders,#drinks,.event-info,.estimate,.questions .gallery,.faq-list,.contacts .actions').forEach(el=>reveal.observe(el));
 }
 $$('details').forEach(el=>el.ontoggle=()=>{
   if(el.open) appear(el.querySelector('p'),0,-8);
   sticky();
 });
+
+// Общие векторные детали фона и иллюстрации. Никаких внешних запросов.
+const art = $('.mix-art');
+const space = $('.space');
+const citrus = `<g stroke="#190a2e" stroke-width="4" stroke-linejoin="round">
+ <circle r="50" fill="currentColor"/><circle r="42" stroke-width="2" fill="#fff6c4"/>
+ <g fill="currentColor" stroke-width="1.8">${Array.from({length:8},(_,i)=>`<path transform="rotate(${i*45})" d="M-2-7-13-33Q0-40 13-33L2-7Q0-4-2-7Z"/>`).join('')}</g>
+ <path d="M-28-28Q-18-40-4-40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+ </g>`;
+const ice = `<g stroke="#190a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#70fcec" d="M-39-29Q-43-25-40-18L-29 31Q-28 37-21 39L20 46Q26 47 30 42L47 20Q49 17 47 10L37-32Q36-38 28-39L-10-45Q-16-46-20-43Z"/>
+ <path fill="#45b7e5" stroke-width="3" d="M14-18L36-35 47 14 26 42Z"/>
+ <path fill="#e1fff9" stroke-width="3" d="M-39-26L-14-44 33-37 14-18Z"/>
+ <path fill="none" stroke="white" stroke-width="7" d="M-21 14-27-13-13-10M-18 25l1 1"/>
+ <path stroke-width="2.5" d="M19 30 6 28M21 23 10 21"/>
+ </g>`;
+function floating(kind, item){
+ return `<svg class="drift ${kind}" viewBox="-58 -58 116 116">${item}</svg>`;
+}
+space.insertAdjacentHTML('beforeend',floating('lime',citrus)+floating('cube',ice)+floating('orange',citrus)+floating('chip',ice));
+if(!location.hash && !reduced.matches){
+ document.body.classList.toggle('intro-motion',true);
+ document.body.insertAdjacentHTML('afterbegin',`<div aria-hidden="true" class="opening"><div><div class="logo">${mark}</div></div></div>`);
+ const opening=$('.opening');
+ opening.addEventListener('animationend',e=>{if(e.target===opening)opening.remove()});
+}
+if(art){
+  art.innerHTML=`<svg viewBox="0 0 460 485" fill="none" stroke="#190a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <pattern id="tone" patternUnits="userSpaceOnUse" width="10" height="10"><circle cx="4" cy="4" r="2" fill="#190a2e" stroke="none"/></pattern>
+      <clipPath id="tumbler"><path d="M155 225H335L314 425Q310 441 288 441H202Q182 441 176 425Z"/></clipPath>
+    </defs>
+    <g class="burst">
+      <path d="M38 157 137 192 172 93 227 174 308 76 307 163 422 136 372 225 456 254 378 288 433 378 336 363 350 451 255 403 182 474 149 395 46 436 85 345 6 334 67 276 10 233 82 230Z" fill="#c0ff32"/>
+      <path d="M76 178 201 277 355 135 313 273 438 254 307 332 325 429 228 362 80 410 173 314 22 331 157 269Z" fill="url(#tone)" stroke="none"/>
+    </g>
+    <ellipse cx="244" cy="452" rx="120" ry="15" fill="#190a2e" stroke="none"/>
+    <path d="M144 215H346L324 428Q322 453 292 453H198Q168 453 166 428Z" fill="#fff9ed" stroke-width="8"/>
+    <g clip-path="url(#tumbler)">
+      <path fill="#b1fff1" d="M144 219H350V445H144Z" stroke="none"/>
+      <g class="juice">
+        <path d="M140 255Q185 235 239 253T350 250V451H140Z" fill="#ff6699"/>
+        <path d="M146 288Q236 363 341 279V450H146Z" fill="#f43182" stroke="none"/>
+        <path d="M149 345 331 294 328 450H150Z" fill="url(#tone)" opacity=".55" stroke="none"/>
+      </g>
+      <g transform="translate(214 355) rotate(24) scale(.93)"><g class="rock">${ice}</g></g>
+      <g transform="translate(274 296) rotate(-23) scale(.93)"><g class="rock">${ice}</g></g>
+      <g transform="translate(207 262) rotate(-5) scale(.7)"><g class="rock">${ice}</g></g>
+      <g stroke-width="3" fill="#ffb5d3">
+        <circle cx="205" cy="310" r="6"/><circle cx="290" cy="382" r="9"/><circle cx="270" cy="363" r="4"/><circle cx="269" cy="401" r="5"/>
+      </g>
+    </g>
+    <path d="M145 215H344" stroke-width="12"/>
+    <path d="M166 243 179 355M183 375l1 9" stroke="#fff" stroke-width="10"/>
+    <path d="M207 440h78" stroke-width="3"/>
+    <path class="stream" d="M207 130Q245 125 246 165L248 263" stroke="#190a2e" stroke-width="17"/>
+    <path class="stream" d="M207 130Q245 125 246 165L248 263" stroke="#ff78a6" stroke-width="9"/>
+    <g class="shaker"><g transform="translate(209 130) rotate(-66)">
+      <path d="M-48-175H48L59-50H-59Z" fill="#51e9db" stroke-width="7"/>
+      <path d="M18-171H46L57-52H27Z" fill="#4785e7" stroke="none"/>
+      <path d="M-50-109 51-154 54-122-52-77Z" fill="url(#tone)" stroke="none"/>
+      <path d="M-26-156-29-81" stroke="#fff" stroke-width="12"/>
+      <path d="M-57-52Q-58-24-20-19H20Q57-24 57-52Z" fill="#abfff2"/>
+      <rect x="-63" y="-62" width="126" height="15" rx="6" fill="#fff9ed"/>
+      <rect x="-24" y="-22" width="48" height="23" rx="5" fill="#54f7d8"/>
+      <path d="M-42-178H42M-2-15H15" stroke-width="4"/>
+    </g></g>
+    <g transform="translate(320 204) scale(1.16)" color="#c0ff32"><g class="garnish">${citrus}</g></g>
+    <g stroke-width="4" fill="#fff9ed">
+      <path d="M344 61l7 25 22 7-22 8-7 27-9-27-21-8 21-7Z"/>
+      <path d="M101 283l6 19 18 7-18 6-6 19-6-19-18-6 18-7Z"/>
+    </g>
+    <path d="m43 58-26-12m18 31-20-2m108-46-5-21M382 195l30-6m-33 25 17 8" stroke="#fff9ed" stroke-width="7"/>
+  </svg>`;
+  const rocks=[...art.querySelectorAll('.rock')], juice=art.querySelector('.juice');
+  const streams=[...art.querySelectorAll('.stream')], garnish=art.querySelector('.garnish');
+  const unit=x=>Math.max(0,Math.min(1,x));
+  function mix(){
+    const rect=art.getBoundingClientRect();
+    const progress=reduced.matches?1:unit((innerHeight-rect.top)/(Math.min(innerHeight,rect.height)*.97));
+    if(last===progress)return;
+    last=progress;
+    rocks.forEach((rock,i)=>rock.setAttribute('transform',`translate(0 ${-320*(1-unit((progress-i*.09)*3.9)**2)})`));
+    juice.setAttribute('transform',`translate(0 ${213*(1-unit((progress-.32)*1.8))})`);
+    for(const line of streams){
+      line.setAttribute('stroke-dasharray','160');
+      line.setAttribute('stroke-dashoffset',160*(1-unit((progress-.23)*6)-unit((progress-.73)*7)));
+      line.setAttribute('opacity',progress>.23&&progress<.88?1:0);
+    }
+    const finish=unit((progress-.68)*3.4);
+    garnish.setAttribute('transform',`translate(${60*(1-finish)} ${-110*(1-finish)}) rotate(${110*finish}) scale(${finish})`);
+  }
+  let pending=false, last;
+  function refresh(){
+    if(pending)return;
+    pending=true;
+    requestAnimationFrame(()=>{pending=false;mix()});
+  }
+  reduced.addEventListener?.('change',refresh);
+  window.addEventListener('resize',refresh);
+  window.addEventListener('scroll',refresh,{passive:true});
+  window.addEventListener('pageshow',refresh);
+  mix();
+}
