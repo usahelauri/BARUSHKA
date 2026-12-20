@@ -56,7 +56,7 @@ toggle.onclick=()=>nav(!$('#nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.composedPath().includes(toggle) && $('#nav').classList.contains('open')) nav(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('#nav').classList.contains('open')){nav(false);toggle.focus()}});
 document.body.insertAdjacentHTML('beforeend', `<div class="sticky" role="group" aria-label="Быстрые действия" hidden>
-  <a class="btn to-nav" href="#navigation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16M5 15l7-7 7 7m-7-7v13"/></svg>К навигации</a>
+  <a class="btn to-nav" href="#navigation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16M5 15l7-7 7 7m-7-7v13"/></svg><span>К навигации</span></a>
   <a class="btn dock-tg" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer" aria-label="ТГ — написать в Telegram @mixxxiko">${icon('tg')}ТГ</a>
   <a class="btn dock-phone" href="tel:+79939191383" aria-label="Позвонить по номеру 8 993 919-13-83">${icon('phone')}</a>
 </div>`);
