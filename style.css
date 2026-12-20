@@ -397,13 +397,14 @@ footer.wrap{justify-content:flex-start;gap:clamp(24px,4vw,60px)}
 /* Иллюстрация остаётся на экране, пока рядом прокручивается список услуг. */
 @media(prefers-reduced-motion:no-preference){
  .mix-art{align-self:stretch}
+ .mix-art::after{content:"";display:block;height:clamp(1420px,198svh,2600px)}
  .mix-art svg{position:sticky;top:17svh;max-width:62svh;margin-inline:auto}
 }
 @media(min-width:721px) and (prefers-reduced-motion:no-preference){
- .service-list{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(860px,100svh,1120px)}
+ .service-list{align-self:start;position:sticky;top:var(--reading-top,17svh)}
 }
 @media(max-width:720px) and (prefers-reduced-motion:no-preference){
- .mix-art::after{content:"";display:block;height:clamp(260px,52svh,490px)}
+ .mix-art::after{height:clamp(980px,180svh,2100px)}
  .mix-art svg{top:21svh;max-width:51svh}
 }
 .service-list>div{position:relative;padding-left:72px}

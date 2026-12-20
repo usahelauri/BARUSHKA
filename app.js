@@ -217,9 +217,11 @@ if(art){
         <path d="M146 288Q236 363 341 279V450H146Z" fill="#f43182" stroke="none"/>
         <path d="M149 345 331 294 328 450H150Z" fill="url(#tone)" opacity=".55" stroke="none"/>
       </g>
-      <g transform="translate(214 355) rotate(24) scale(.93)"><g class="rock">${ice}</g></g>
-      <g transform="translate(274 296) rotate(-23) scale(.93)"><g class="rock">${ice}</g></g>
-      <g transform="translate(207 262) rotate(-5) scale(.7)"><g class="rock">${ice}</g></g>
+    </g>
+    <g class="rock"><g transform="rotate(24) scale(.93)">${ice}</g></g>
+    <g class="rock"><g transform="rotate(-23) scale(.93)">${ice}</g></g>
+    <g class="rock"><g transform="rotate(-5) scale(.7)">${ice}</g></g>
+    <g clip-path="url(#tumbler)">
       <g class="fizz" stroke-width="3" fill="#ffb5d3">
         <circle cx="205" cy="310" r="6"/><circle cx="290" cy="382" r="9"/><circle cx="270" cy="363" r="4"/><circle cx="269" cy="401" r="5"/>
       </g>
@@ -251,23 +253,27 @@ if(art){
   const unit=x=>Math.max(0,Math.min(1,x));
   const shaker=art.querySelector('.shaker'), fizz=art.querySelector('.fizz');
   const smooth=x=>x*x*(3-2*x);
+  const landing=[[214,355],[274,296],[207,262]];
   let lastProgress;
   function paint(p){
     if(p===lastProgress)return;
     lastProgress=p;
     // Лёд, наклон шейкера, налив и украшение. Каждый этап занимает часть общей сцены.
     rocks.forEach((rock,i)=>{
-      const fall=unit((p-i*.079)/.16);
-      const bounce=Math.sin(Math.PI*unit((p-i*.079-.16)/.043));
-      rock.setAttribute('transform',`translate(0 ${-320*(1-fall*fall)-7*bounce})`);
+      const [x,y]=landing[i];
+      const fall=unit((p-i*.094)/.143);
+      const bounce=Math.sin(Math.PI*unit((p-i*.094-.143)/.033));
+      const drift=1-smooth(unit((fall-.26)/.74));
+      rock.setAttribute('opacity',unit(fall*5));
+      rock.setAttribute('transform',`translate(${x+(318-x)*drift} ${48+(y-48)*fall*fall-8*bounce}) rotate(${(i%2?-1:1)*58*(1-fall)})`);
     });
-    const tilt=smooth(unit((p-.14)/.14))-smooth(unit((p-.805)/.13));
+    const tilt=smooth(unit((p-.235)/.10))-smooth(unit((p-.805)/.13));
     shaker.setAttribute('transform',`rotate(${-12*(1-tilt)} 209 130)`);
-    const pour=unit((p-.315)/.46);
+    const pour=unit((p-.395)/.39);
     juice.setAttribute('transform',`translate(0 ${213*(1-pour)})`);
     fizz.setAttribute('opacity',unit(pour*3));
     fizz.setAttribute('transform',`translate(0 ${30*(1-pour)})`);
-    const start=unit((p-.25)/.07), end=unit((p-.775)/.056);
+    const start=unit((p-.33)/.065), end=unit((p-.785)/.055);
     const length=Math.min(335,361-213*pour);
     const visible=length*(start-end);
     for(const line of streams){
@@ -279,16 +285,26 @@ if(art){
     garnish.setAttribute('transform',`translate(${60*(1-finish)} ${-110*(1-finish)}) rotate(${110*finish}) scale(${finish})`);
   }
 
-  // Измеряем неподвижную в разметке колонку, а не закреплённый внутри неё SVG.
+  const section=$('#services'), list=$('.service-list');
   const glass=art.querySelector('svg');
   function updateScene(){
     if(reduced.matches){paint(1);return}
+    // До позиции ссылки «Услуги» оставляем в кадре пустой бокал.
+    const inset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+    const origin=section.getBoundingClientRect().top;
     const track=art.getBoundingClientRect();
     const height=glass.getBoundingClientRect().height;
-    // Начало, когда в кадре уже видна чаша. Лайм появляется до ухода шейкера.
-    const start=Math.min(innerHeight*.72,innerHeight-height*.55);
-    const distance=Math.max(1,start+track.height-height-16);
-    paint(unit((start-track.top)/distance));
+    const pin=parseFloat(getComputedStyle(glass).top)||0;
+    const travelled=inset-origin-2;
+    const distance=Math.max(1,travelled+track.bottom-height-pin-48);
+    const progress=unit(travelled/distance);
+    if(progress===lastProgress)return;
+    // Список рядом с бокалом смещается медленнее страницы.
+    const listHeight=list.getBoundingClientRect().height;
+    const from=Math.min(pin,innerHeight*.19);
+    const to=Math.min(32,innerHeight-listHeight-90);
+    list.style.setProperty('--reading-top',`${from+(to-from)*progress}px`);
+    paint(progress);
   }
   let pending=false;
   function refresh(){
@@ -299,10 +315,11 @@ if(art){
       if(art.isConnected)updateScene();
     });
   }
-  reduced.addEventListener?.('change',refresh);
-  window.addEventListener('resize',refresh);
+  function reflow(){lastProgress=undefined;refresh()}
+  reduced.addEventListener?.('change',reflow);
+  window.addEventListener('resize',reflow);
   window.addEventListener('scroll',refresh,{passive:true});
   window.addEventListener('pageshow',refresh);
-  document.fonts?.ready.then(refresh);
+  document.fonts?.ready.then(reflow);
   updateScene();
 }
