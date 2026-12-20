@@ -40,8 +40,8 @@ const menu = [
 ];
 const keys = Object.keys(scenarios);
 let currentEvent = 'corporate';
-const mark = `<img src="assets/glass.svg" alt=""><span>Шипучий<br>бар</span>`;
-const logo = `<a class="logo" href="index.html" aria-label="Шипучий бар, главная">${mark}</a>`;
+const mark = document.querySelector("footer .logo").innerHTML;
+const logo = `<a class="logo" href="index.html" aria-label="Шипучка — барные мероприятия, на главную">${mark}</a>`;
 $('header').innerHTML = `<div class="wrap bar">${logo}
   <nav id="nav"><a href="${home}#events">События</a><a href="${home}#menu">Меню</a><a href="${home}#services">Услуги</a><a href="${home}#price">Стоимость</a><a href="${home}#faq">Вопросы</a><a href="about.html" ${about?'aria-current="page"':''}>О нас</a></nav>
   <div class="quick"><a class="outline call" href="tel:+79939191383" aria-label="Позвонить по номеру 8 993 919-13-83"><i data-icon="phone"></i>8 993 919-13-83</a><a class="round tg-icon" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @mixxxiko"><i data-icon="tg"></i></a></div>
@@ -55,15 +55,24 @@ function nav(open){
 toggle.onclick=()=>nav(!$('#nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.composedPath().includes(toggle) && $('#nav').classList.contains('open')) nav(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('#nav').classList.contains('open')){nav(false);toggle.focus()}});
-document.body.insertAdjacentHTML('beforeend', `<div class="sticky" hidden>
-  <a class="btn" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer">${icon('tg')}Telegram</a>
-  <a class="btn" href="tel:+79939191383">${icon('phone')}Позвонить</a>
+document.body.insertAdjacentHTML('beforeend', `<div class="sticky" role="group" aria-label="Быстрые действия" hidden>
+  <a class="btn to-nav" href="#navigation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16M5 15l7-7 7 7m-7-7v13"/></svg>К навигации</a>
+  <a class="btn dock-tg" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer" aria-label="ТГ — написать в Telegram @mixxxiko">${icon('tg')}ТГ</a>
+  <a class="btn dock-phone" href="tel:+79939191383" aria-label="Позвонить по номеру 8 993 919-13-83">${icon('phone')}</a>
 </div>`);
 $$('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 document.body.insertAdjacentHTML('afterbegin',`<div class="space" aria-hidden="true">${'<i></i>'.repeat(14)}${'<b></b>'.repeat(7)}</div>`);
-const dock=$('.sticky'), hero=$('.hero'), contacts=$('#contacts');
+const dock=$('.sticky'), header=$('header');
+$('.to-nav').onclick=e=>{
+  e.preventDefault();
+  e.stopPropagation();
+  header.scrollIntoView({block:'start'});
+  const compact=matchMedia('(max-width:980px)').matches;
+  nav(compact);
+  $('#nav a').focus({preventScroll:true});
+};
 function sticky(){
-  dock.hidden=hero.getBoundingClientRect().bottom>0 || contacts.getBoundingClientRect().top<innerHeight;
+  dock.hidden=header.getBoundingClientRect().bottom>0;
 }
 ['scroll','resize','pageshow'].forEach(event=>window.addEventListener(event,sticky,{passive:true}));
 sticky();
