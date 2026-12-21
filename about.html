@@ -3,18 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="index,follow">
   <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
   <title>О нас и наши работы — Шипучий бар</title>
   <meta name="description" content="Команда Шипучего бара, опыт и примеры оформления выездных баров.">
   <link rel="icon" href="assets/glass.svg">
-  <link rel="stylesheet" href="style.css?v=9">
-  <script defer src="app.js?v=9"></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <script defer src="app.js?v=12"></script>
+  <link rel="canonical" href="https://usahelauri.github.io/BARUSHKA/about.html">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="О выездном баре">
+  <link rel="stylesheet" href="site.css?v=1">
+  <script defer src="consent.js?v=1"></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://usahelauri.github.io/BARUSHKA/#organization",
+      "name": "Шипучий бар",
+      "alternateName": "Шипучка",
+      "url": "https://usahelauri.github.io/BARUSHKA/",
+      "telephone": "+79939191383",
+      "email": "kvitoshka2014@gmail.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Бронирование мероприятий",
+        "url": "https://t.me/mixxxiko",
+        "availableLanguage": "ru"
+      },
+      "areaServed": [
+        "Москва",
+        "Московская область"
+      ]
+    },
+    {
+      "@type": "AboutPage",
+      "url": "https://usahelauri.github.io/BARUSHKA/about.html",
+      "name": "О нас и наши работы — Шипучий бар",
+      "inLanguage": "ru",
+      "about": {
+        "@id": "https://usahelauri.github.io/BARUSHKA/#organization"
+      }
+    }
+  ]
+}</script>
 </head>
 <body id="top" class="about">
-  <header id="navigation" tabindex="-1"></header>
+  <header id="navigation" tabindex="-1">
+    <div class="wrap bar"><a class="logo" href="index.html" aria-label="Шипучка — барные мероприятия, на главную"><span class="wordmark"><img width="976" height="403" src="assets/shipuchka.webp" alt="ШИПУЧКА"></span><span class="tagline">барные мероприятия</span></a>
+      <nav id="nav" aria-label="Навигация по сайту"><a href="index.html">На главную</a><a href="#founders">Команда</a><a href="#portfolio">Наш опыт</a><a href="#works">Концепции</a><a href="#contacts">Контакты</a></nav>
+      <div class="quick"><a class="outline call" href="tel:+79939191383" aria-label="Позвонить по номеру 8 993 919-13-83"><i data-icon="phone"></i>8 993 919-13-83</a><a class="round tg-icon" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @mixxxiko"><i data-icon="tg"></i></a></div>
+      <button class="round mobile" aria-controls="nav" aria-expanded="false" aria-label="Меню сайта"><i data-icon="menu"></i></button>
+    </div>
+    <noscript><div class="wrap plain-nav"><a href="index.html">На главную</a><a href="#founders">Команда</a><a href="#portfolio">Наш опыт</a><a href="#works">Концепции</a><a href="#contacts">Контакты</a></div></noscript>
+  </header>
   <main>
     <section class="hero wrap">
       <div class="intro">
@@ -66,7 +110,7 @@
     <section class="wrap section" id="works">
       <h2>Концепции мероприятий</h2>
       <p>Выберите формат, чтобы посмотреть, как мы организуем работу бара.</p>
-      <div class="events" role="group" aria-label="Формат мероприятия"></div>
+      <div class="events" role="group" aria-label="Формат мероприятия"><ul class="plain-list"><li><b>Корпоратив</b> · Если гости приходят одновременно, заранее подготовим первую подачу. Число барменов и точек подачи подберём под программу вечера.</li><li><b>Свадьба</b> · Подберём два коктейля по вкусам пары. Согласуем бокалы и оформление с декоратором.</li><li><b>Частный вечер</b> · Посмотрим, где удобнее поставить бар дома, в саду или в зале. Заранее обсудим место для льда и мойки посуды.</li><li><b>Презентация</b> · Предложим подачу в цветах бренда. Макеты стойки и меню согласуем до печати. Для пиковых часов рассчитаем число точек выдачи.</li></ul></div>
       <div class="split event-info"><div id="example"></div><div id="scenario"></div></div>
     </section>
     <section class="wrap section contacts" id="contacts" aria-labelledby="contact-title">
@@ -77,23 +121,29 @@
         <a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>@mixxxiko</a>
         <a class="outline call" href="tel:+79939191383" aria-label="Позвонить по номеру 8 993 919-13-83"><i data-icon="phone"></i>8 993 919-13-83</a>
       </div>
-      <p class="privacy"><strong>Мы не собираем персональные данные через сайт.</strong>
-        <span>На сайте нет форм и аналитики. Хостинг GitHub Pages сохраняет IP-адреса посетителей в целях безопасности. Переписка ведётся в Telegram или по электронной почте.</span>
-      </p>
+      <p class="privacy">На сайте нет форм. Если вы напишете нам, мы используем ваши контакты для ответа. <a href="privacy.html#data">Как мы работаем с данными</a></p>
     </section>
   </main>
   <footer class="wrap" id="requisites">
-    <a class="logo" href="index.html" aria-label="Шипучка — барные мероприятия, на главную"><span class="wordmark"><img width="976" height="403" src="assets/shipuchka.webp" alt="ШИПУЧКА"></span><span class="tagline">барные мероприятия</span></a>
+    <div class="identity"><a class="logo" href="index.html" aria-label="Шипучка — барные мероприятия, на главную"><span class="wordmark"><img width="976" height="403" src="assets/shipuchka.webp" alt="ШИПУЧКА"></span><span class="tagline">барные мероприятия</span></a><a class="back-top" href="#top">Наверх ↑</a></div>
     <div class="business">
-      <strong>ИП Квитаишвили Михаил</strong>
-      <p class="registration"><span>ИНН 201406843143</span><span>ОГРНИП 326508100705900</span></p>
-      <p>Межрайонная ИФНС России № 23 по Московской области</p>
-      <a class="business-email" href="mailto:kvitoshka2014@gmail.com">kvitoshka2014@gmail.com</a>
-      <a class="get-details" href="#contacts">Запросить реквизиты для договора</a>
+      <a href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer">Telegram · @mixxxiko</a>
+      <a href="tel:+79939191383">8 993 919-13-83</a>
+      <a href="mailto:kvitoshka2014@gmail.com">kvitoshka2014@gmail.com</a>
+      <details>
+        <summary>Реквизиты ИП</summary>
+        <p><strong>ИП Квитаишвили Михаил</strong></p>
+        <p>ИНН 201406843143<br>ОГРНИП 326508100705900</p>
+        <p>Межрайонная ИФНС России № 23 по Московской области</p>
+        <a class="get-details" href="#contacts">Запросить реквизиты для договора</a>
+      </details>
     </div>
-    <div class="footer-links">
-      <a class="textlink" href="#contacts">Контакты</a>
-      <a class="textlink" href="#top">Наверх ↑</a>
+    <div class="policies">
+      <a href="privacy.html#data">Политика конфиденциальности</a>
+      <a href="privacy.html#cookies">Политика cookie</a>
+      <a href="privacy.html#consent">Согласие на аналитику</a>
+      <a href="privacy.html#terms">Условия использования</a>
+      <button type="button" data-settings hidden>Настройки cookie</button>
     </div>
   </footer>
 </body>

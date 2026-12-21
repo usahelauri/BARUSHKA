@@ -2,7 +2,6 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const about = document.body.classList.contains('about');
-const home = about ? 'index.html' : '';
 const icons = {
   tg:'<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M21.98 3.34c.53.47.25 1.84.05 2.98L19.6 20c-.15.85-.92 1.35-1.76.85l-6.57-4.46c-.91-.61-.82-1.2-.17-1.83l6.1-5.92c.77-.78.43-1.07-.43-.5L8.3 13.77c-.57.37-1.13.4-1.92.16L1.8 12.47c-1.22-.38-1.06-1.24.05-1.68L19.7 3.23c.95-.4 1.86-.46 2.28.11Z"/>',
   phone:'<path d="M6.7 3H4a2 2 0 0 0-2 2c.7 8.5 8.5 16.3 17 17a2 2 0 0 0 2-2v-3a1.8 1.8 0 0 0-1.5-1.8l-3.1-.7a2 2 0 0 0-1.9.55l-1.4 1.4a15 15 0 0 1-5.6-5.6l1.4-1.4a2 2 0 0 0 .55-1.9L8.6 4.5A2 2 0 0 0 6.7 3Z"/>',
@@ -41,11 +40,6 @@ const menu = [
 const keys = Object.keys(scenarios);
 let currentEvent = 'corporate';
 const mark = document.querySelector("footer .logo").innerHTML;
-const logo = `<a class="logo" href="index.html" aria-label="Шипучка — барные мероприятия, на главную">${mark}</a>`;
-$('header').innerHTML = `<div class="wrap bar">${logo}
-  <nav id="nav"><a href="${home}#events">События</a><a href="${home}#menu">Меню</a><a href="${home}#services">Услуги</a><a href="${home}#price">Стоимость</a><a href="${home}#faq">Вопросы</a><a href="about.html" ${about?'aria-current="page"':''}>О нас</a></nav>
-  <div class="quick"><a class="outline call" href="tel:+79939191383" aria-label="Позвонить по номеру 8 993 919-13-83"><i data-icon="phone"></i>8 993 919-13-83</a><a class="round tg-icon" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @mixxxiko"><i data-icon="tg"></i></a></div>
-  <button class="round mobile" aria-controls="nav" aria-expanded="false" aria-label="Меню сайта">${icon('menu')}</button></div>`;
 const toggle = $('.mobile');
 function nav(open){
   toggle.setAttribute('aria-expanded', open);
