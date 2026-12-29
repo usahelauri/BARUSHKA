@@ -104,16 +104,17 @@ function pose(t,attr,portrait=0){
  const fade=(id,k)=>attr(id,'opacity',clamp(k));
  const intro=1-Math.pow(1-step(0,.52),3);
  const shake=smooth(.41,.65)*(1-smooth(1.48,1.78)),wave=sin((t-.5)*23);
- const tip=smooth(1.66,2.4), back=smooth(4.62,5.48),p=step(2.56,4.52),travel=p*p*(3-2*p);
- const a=mix(mix(24+shake*wave*16,-129-80*travel,tip),-329,back)+sin(back*PI)*(-8);
- const x=mix(mix(600+shake*wave*122,255+674*travel,tip),600,back);
- const y=mix(mix(402+(1-intro)*790+shake*wave*54,235-24*sin(PI*travel),tip),252-portrait*95,back)-51*sin(PI*tip)-72*sin(PI*back);
- const z=mix(1.18+portrait*.4,.81,tip)+.042*sin(PI*back)+portrait*.28*back;
+ const tip=smooth(1.66,2.4), exit=smooth(4.62,5.17),p=step(2.56,4.52),travel=p*p*(3-2*p);
+ const a=mix(mix(24+shake*wave*16,-129-80*travel,tip),-308,exit);
+ const x=mix(mix(600+shake*wave*122,255+674*travel,tip),1050,exit);
+ const y=mix(mix(402+(1-intro)*790+shake*wave*54,235-24*sin(PI*travel),tip),-15,exit)-51*sin(PI*tip);
+ const z=mix(1.18+portrait*.4,.81,tip)*(1-exit);
+ fade('tin',1-smooth(4.98,5.17));
  move('flash',600,405,t*7,(.92+.08*wave*shake)*intro*(1-tip));
  move('tin',x,y,a,z);
- const toss=smooth(1.54,2.2),close=smooth(4.74,5.48);
- move('hat',x+442*toss-442*close,y-546*toss-130*sin(toss*PI)-150*sin(close*PI)+546*close,a+410*toss-410*close,z*(1-.5*toss+.5*close));
- fade('hat',1-smooth(1.87,2.18)+smooth(4.87,5.25));
+ const toss=smooth(1.54,2.2);
+ move('hat',x+442*toss,y-546*toss-130*sin(toss*PI),a+410*toss,z*(1-.5*toss));
+ fade('hat',1-smooth(1.87,2.18));
  move('speed',600,403,19+wave*3,shake*(.92+.08*wave));
  const sx=x+174*z*sin(a*PI/180),sy=y-174*z*cos(a*PI/180);
  const tx=60+1080*travel,ty=562+22*sin(t*16);
@@ -133,18 +134,37 @@ function pose(t,attr,portrait=0){
  const edge=32+1140*travel;
  attr('edge','d',`M-50 400H${edge-52} Q${edge+16} 480 ${edge} 533T${edge-7} 624T${edge-8} 780H-50Z`);
  const bounce=sin(PI*smooth(4.48,4.94));
- attr('nameArt','transform',`translate(600 592) scale(${1+.043*bounce}) translate(-600 -592)`);
+ attr('nameArt','transform',`translate(600 ${592-176*smooth(4.79,5.32)}) scale(${1+.043*bounce}) translate(-600 -592)`);
  const splash=smooth(2.49,2.65)*(1-smooth(4.5,4.83));
  move('spray',tx,ty,18*sin(22*t),splash*(.88+.12*sin(28*t)));
  for(let i=0;i<26;i++){
   const u=(i*.381966+t*1.6)%1,dir=(i%5<2)?1:-1;
   move('drop'+i,tx+dir*(26+u*(74+i*5)),ty-240*u*(1-u)*(1+i%4)+u*u*144,dir*(36+115*u),splash*(1-u)*(.48+.23*(i%4)));
  }
- const finish=smooth(4.51,5.4);
- const garnish=1-smooth(1.55,2.23)+finish;
- move('fruit',261-(71+portrait*54)*shake,251+22*sin(t*3),t*66,garnish*1.12*intro);
- move('cube',907+(101+portrait*35)*shake,312+22*cos(t*4),-t*50,garnish*intro);
- sparks.forEach(([xx,yy,s],i)=>move('spark'+i,xx,yy,sin(t*4+i)*16,s*(.63+.34*sin(t*5+i*4))*intro));
+ // Hold the title alone for half a second, then pop the accents into place.
+ const pop=(start,duration=.42)=>{
+  const u=step(start,start+duration)-1;
+  return 1+2.9*u*u*u+1.9*u*u;
+ };
+ if(t<4.5){
+  const garnish=(1-smooth(1.55,2.23))*intro;
+  move('fruit',261-(71+portrait*54)*shake,251+22*sin(t*3),t*66,garnish*1.12);
+  move('cube',907+(101+portrait*35)*shake,312+22*cos(t*4),-t*50,garnish);
+ }else{
+  const left=pop(5.85),right=pop(6.01);
+  const gap=portrait*90;
+  move('fruit',321-62*left,342-(149+gap)*left,102*left,1.15*left);
+  move('cube',846+91*right,503+(138+gap)*right,-80+98*right,1.28*right);
+ }
+ const points=[[122,240,1.05],[422,174,.85],[690,214,1.15],[1006,171,.95],[216,620,.86],[740,676,.72],[1095,591,1.12],[410,676,1.24],[880,246,.61],[560,587,.64]];
+ sparks.forEach(([xx,yy,s],i)=>{
+  if(t<5.2){
+   move('spark'+i,xx,yy,sin(t*4+i)*16,s*(.63+.34*sin(t*5+i*4))*intro*(1-smooth(4.43,4.95)));
+  }else{
+   const [px,py,scale]=points[i],k=pop(6.08+i*.035,.32);
+   move('spark'+i,px,410+(py-410)*k*(1+.37*portrait),25*(1-k)+8*sin(i),scale*k);
+  }
+ });
 }
 
 
@@ -152,7 +172,15 @@ if(typeof document!=='undefined'){
  const stage=document.getElementById('stage');
  stage.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" style="overflow:visible" aria-hidden="true">${scene}</svg>`;
  const svg=stage.firstElementChild,button=document.getElementById('play');
- let portrait=0;
+ const logo=document.querySelector('.logo'),nav=document.querySelector('nav');
+ let portrait=0,time=0;
+ function draw(t){
+  time=t;
+  pose(t,update,portrait);
+  logo.style.opacity=clamp((4.92-t)/.38);
+  nav.style.opacity=
+    Math.max(clamp((4.98-t)/.35),clamp((t-6.28)/.4));
+ }
  function size(){
   const {clientWidth:w,clientHeight:h}=stage;
   portrait=clamp(h/w-1);
@@ -160,7 +188,7 @@ if(typeof document!=='undefined'){
   svg.setAttribute('viewBox',`${600-w*k/2} ${410-h*k/2} ${w*k} ${h*k}`);
  }
  size();
- window.addEventListener('resize',size);
+ window.addEventListener('resize',()=>{size();draw(time)});
  const elements=new Map([...svg.querySelectorAll('[id]')].map(el=>[el.id,el]));
  const update=(id,key,value)=>elements.get(id).setAttribute(key,value);
  let frame;
@@ -169,15 +197,15 @@ if(typeof document!=='undefined'){
   let start;
   function tick(now){
    if(start===undefined) start=now;
-   const t=Math.min((now-start)/1000,5.75);
-   pose(t,update,portrait);
-   if(t<5.75) frame=requestAnimationFrame(tick);
+   const t=Math.min((now-start)/1000,6.8);
+   draw(t);
+   if(t<6.8) frame=requestAnimationFrame(tick);
   }
   frame=requestAnimationFrame(tick);
  }
  button.hidden=false;
  button.addEventListener('click',replay);
- if(matchMedia('(prefers-reduced-motion: reduce)').matches) pose(5.75,update,portrait);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches) draw(6.8);
  else replay();
 }
 

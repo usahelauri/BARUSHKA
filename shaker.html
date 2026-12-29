@@ -20,17 +20,18 @@ nav{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wr
 button,a{font:inherit;text-decoration:none;color:#190a2e;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:#c0ff32;border:3px solid #190a2e;box-shadow:4px 5px #190a2e;border-radius:32px;padding:12px 21px;min-height:48px}
 [hidden]{display:none}a{background:#fffaf0}
 button:active,a:active{translate:2px 3px;box-shadow:2px 2px #190a2e}
+nav:focus-within:has(:focus-visible){opacity:1!important}
 :focus-visible{outline:3px solid white;outline-offset:6px}
 @media(min-aspect-ratio:4/5){.logo{justify-self:start;margin-left:2vw}}
 @media(max-width:450px),(max-height:520px){nav{gap:10px}button,a{font-size:14px;padding:9px 13px}}
 @media(max-height:520px){main{padding:10px 14px 14px}.logo{justify-self:start;width:86px}nav{justify-self:end}button,a{min-height:40px}}
 </style>
-<script defer src="shaker.js"></script>
+<script defer src="shaker.js?v=2"></script>
 </head>
 <body>
 <main>
 <img class="logo" src="assets/shipuchka.webp" alt="Шипучка">
-<div id="stage" role="img" aria-label="Шипучий бар. Шейкер взлетает, встряхивается и выливает название бара в одну строку."></div>
+<div id="stage" role="img" aria-label="Шипучий бар. Шейкер взлетает, встряхивается и выливает название бара в одну строку. Шейкер исчезает. Вокруг названия появляются лайм, лёд и звёздочки."></div>
 <noscript><h1>Шипучий бар</h1></noscript>
 <nav aria-label="Заставка">
 <button id="play" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg>Повторить</button>
