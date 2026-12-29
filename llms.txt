@@ -5,10 +5,13 @@
 ## Услуги
 
 - [События](https://usahelauri.github.io/BARUSHKA/#events) — корпоративы, свадьбы, частные вечера и презентации.
-- [Меню](https://usahelauri.github.io/BARUSHKA/#menu) — примеры напитков, состав можно изменить.
+- [Меню](https://usahelauri.github.io/BARUSHKA/#menu) — классика, авторские коктейли, безалкогольная классика (лимонады и смузи), кофе-точки.
 - [Услуги](https://usahelauri.github.io/BARUSHKA/#services) — бармены, коктейльные карты, брендирование, лимонадный бар, кофе и мастер-классы.
-- [Смета](https://usahelauri.github.io/BARUSHKA/#price) — индивидуальный расчёт по меню, числу гостей, времени и маршруту. Желательно обратиться минимум за семь дней. Срочные заказы обсуждаются отдельно.
-- [Ответы на вопросы](https://usahelauri.github.io/BARUSHKA/#faq)
+- [Генеральные партнёры](https://usahelauri.github.io/BARUSHKA/#partners) — Fresh Harvest, Nectresso, CollCreat.
+- [Про деньги](https://usahelauri.github.io/BARUSHKA/money.html) — «Корпоративчик без пафоса», «Индивидуальный подход», «Грандиозное торжество». Форматы отличаются подачей, оборудованием и организацией. Фиксированных цен нет.
+- [Тематические бары](https://usahelauri.github.io/BARUSHKA/money.html#themes) — примеры дополнительных услуг «Грузия» с грузинским сомелье и «Япония» с барменами в кимоно.
+- [Смета](https://usahelauri.github.io/BARUSHKA/money.html#price) — индивидуальный расчёт по меню, числу гостей, времени и маршруту. Желательно обратиться минимум за семь дней. Срочные заказы обсуждаются отдельно.
+- [Ответы на вопросы](https://usahelauri.github.io/BARUSHKA/money.html#faq)
 - [Команда и опыт](https://usahelauri.github.io/BARUSHKA/about.html) — концепции мероприятий приведены как примеры.
 
 ## Контакты

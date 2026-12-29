@@ -26,20 +26,21 @@ function icon(key) {
   return `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
 }
 const scenarios = {
-  corporate: {plan:'До начала общего перерыва распределим роли. Один бармен займётся первой подачей, остальные будут готовить следующие порции. Если программа меняется, скорректируем время подачи вместе с организатором.', name:'Корпоратив', title:'Встреча гостей', copy:'Если гости приходят одновременно, заранее подготовим первую подачу. Число барменов и точек подачи подберём под программу вечера.', need:'Время заезда, общий перерыв и требования к документам.', photo:'Стойка в зале', detail:'Подача в перерыве', menu:[0,1,2]},
-  wedding: {plan:'Для встречи гостей подберём пару напитков, например малину с базиликом и грушу с шалфеем. На дегустации согласуем вкусы, а с декоратором обсудим цвет бокалов и оформление меню.', name:'Свадьба', title:'Меню для пары', copy:'Подберём два коктейля по вкусам пары. Согласуем бокалы и оформление с декоратором.',need:'Время церемонии и ужина, любимые вкусы и цвета.',photo:'Бар у места церемонии',detail:'Бокалы и сервировка',menu:[2,0,3]},
-  private: {plan:'Если на террасе есть удобный стол, организуем рабочую зону на нём. Расставим посуду и ингредиенты так, чтобы у гостей оставался свободный проход.', name:'Частный вечер', title:'Бар дома или в саду',copy:'Посмотрим, где удобнее поставить бар дома, в саду или в зале. Заранее обсудим место для льда и мойки посуды.',need:'Размеры рабочей зоны, доступ в помещение и время окончания.',photo:'Стойка на террасе',detail:'Коктейли на подносе',menu:[3,2,1]},
-  brand: {plan:'Подберём ингредиенты в цветах бренда, нанесём логотип на съедобный декор и подготовим образец подачи. Согласуем макет до печати всей партии.', name:'Презентация', title:'Бар для презентации', copy:'Предложим подачу в цветах бренда. Макеты стойки и меню согласуем до печати. Для пиковых часов рассчитаем число точек выдачи.',need:'Фирменные цвета, поток гостей и срок согласования макетов.',photo:'Оформление стойки',detail:'Напитки в цветах бренда',menu:[1,3,0]}
+  corporate: {plan:'Уточним время заезда, соберём стойку и подготовим первую подачу до прихода гостей. Число барменов и точек выдачи подберём под программу вечера.', name:'Корпоратив', title:'Встреча гостей без пафоса', copy:'Заранее подготовим первую подачу. Если команда приходит одновременно, гостей уже будут ждать напитки. Количество барменов и стоек подберём под программу вечера.', need:'Время заезда на площадку, число гостей и начало программы.', photo:'Стойка в зале', detail:'Первая подача', menu:'Для встречи коллег — классические коктейли и лимонады. К десерту можно открыть кофе-точку.'},
+  wedding: {plan:'Для встречи гостей подберём пару напитков, например малину с базиликом и грушу с шалфеем. На дегустации согласуем вкусы, а с декоратором обсудим цвет бокалов и оформление меню.', name:'Свадьба', title:'Меню для пары', copy:'Подберём два коктейля по вкусам пары. Согласуем бокалы и оформление с декоратором.',need:'Время церемонии и ужина, любимые вкусы и цвета.',photo:'Бар у места церемонии',detail:'Бокалы и сервировка',menu:'Два авторских коктейля в честь пары и безалкогольные версии для гостей. Вкусы выберем на дегустации.'},
+  private: {plan:'Если на террасе есть удобный стол, организуем рабочую зону на нём. Расставим посуду и ингредиенты так, чтобы у гостей оставался свободный проход.', name:'Частный вечер', title:'Бар дома или в саду',copy:'Посмотрим, где удобнее поставить бар дома, в саду или в зале. Заранее обсудим место для льда и мойки посуды.',need:'Размеры рабочей зоны, доступ в помещение и время окончания.',photo:'Стойка на террасе',detail:'Коктейли на подносе',menu:'Можно устроить домашний бар из любимых коктейлей друзей и приготовить графины свежего лимонада к ужину.'},
+  brand: {plan:'Подберём ингредиенты в цветах бренда, нанесём логотип на съедобный декор и подготовим образец подачи. Согласуем макет до печати всей партии.', name:'Презентация', title:'Бар для презентации', copy:'Оформим бар в цветах бренда. Макеты стойки и меню согласуем с вами до печати. Для пиковых часов рассчитаем число точек выдачи.',need:'Фирменные цвета, время общего перерыва и срок согласования макетов.',photo:'Оформление стойки',detail:'Напитки в цветах бренда',menu:'К открытию — кофе и смузи, для общего перерыва — заранее подготовленные коктейли в цветах бренда.'}
 };
-const menu = [
-  ['Груша и шалфей','Груша, лимон, шалфей, содовая','Травяной','Груша в высоком бокале'],
-  ['Грейпфрут и розмарин','Грейпфрут, лайм, розмарин','Цитрусовый','Бокал с веточкой розмарина'],
-  ['Малина и базилик','Малина, базилик, лимон, содовая','Ягодный','Подача с малиной и базиликом'],
-  ['Маракуйя и лайм','Маракуйя, лайм, ваниль','Тропический','Коктейль в креманке']
-];
 const keys = Object.keys(scenarios);
 let currentEvent = 'corporate';
-const mark = document.querySelector("footer .logo").innerHTML;
+// Preserve links shared before the pricing and FAQ sections moved.
+if(document.body.classList.contains('home')){
+  function followOldAnchor(){
+    if(['#price','#faq'].includes(location.hash))location.replace('money.html'+location.hash);
+  }
+  followOldAnchor();
+  window.addEventListener('hashchange',followOldAnchor);
+}
 const toggle = $('.mobile');
 function nav(open){
   toggle.setAttribute('aria-expanded', open);
@@ -78,7 +79,6 @@ function appear(el,dx=0,dy=18,delay=0){
     {duration:420,easing:'cubic-bezier(.22,.75,.22,1)',delay,fill:'backwards'});
 }
 const galleries={
-  cover:['Коктейли «Шипучки»','Коктейли крупным планом','Гости у бара'],
   cards:['Разворот коктейльной карты','Напиток и его описание в меню','Сезонная карта'],
   events:['Выездной бар на мероприятии','Работа команды во время подачи','Сервировка для гостей'],
   team:['Команда за стойкой','Подготовка ингредиентов','Бармен в работе'],
@@ -87,7 +87,7 @@ const galleries={
 function placeholder(label){
   return `<div class="photo" data-subject="${label}"><img class="sketch" src="assets/drawing.svg" alt="Пока рисуем" loading="lazy"></div>`;
 }
-function gallery(el, list, cover=false){
+function gallery(el, list){
   let index=0, start;
   el.innerHTML=`<figure><div class="frame"></div>
     <figcaption><div class="caption" aria-live="polite"></div><div class="arrows">
@@ -97,8 +97,7 @@ function gallery(el, list, cover=false){
   const frame=el.querySelector('.frame');
   function show(delta){
     index=(index+delta+list.length)%list.length;
-    const art=cover && index===0;
-    frame.innerHTML=art?'<img src="assets/pop.webp" fetchpriority="high" width="1140" height="912" alt="Комиксная иллюстрация с двумя коктейлями">':placeholder(list[index]);
+    frame.innerHTML=placeholder(list[index]);
     if(delta) appear(frame.firstElementChild,delta*32,0);
     el.querySelector('.caption').innerHTML=`<small>0${index+1} / 0${list.length}</small><b>${list[index]}</b>`;
   }
@@ -108,7 +107,8 @@ function gallery(el, list, cover=false){
   frame.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)show(dx<0?1:-1)};
   show(0);
 }
-$$('[data-gallery]').forEach(el=>gallery(el,galleries[el.dataset.gallery],el.dataset.gallery==='cover'));
+$$('[data-gallery]').forEach(el=>gallery(el,galleries[el.dataset.gallery]));
+if($('.events')){
 $('.events').innerHTML=keys.map(k=>`<button data-event="${k}">${icon(k)}${scenarios[k].name}</button>`).join('');
 function renderEvent(key,animate=false){
   currentEvent=key;
@@ -117,9 +117,9 @@ function renderEvent(key,animate=false){
   $('#scenario').innerHTML=`<small>Концепция · ${s.name}</small><h3>${s.title}</h3>
     <p>${about?s.plan:s.copy}</p><p><b>Что уточним</b><br>${s.need}</p>
     ${about?`<a class="btn" href="#contacts">Обсудить мероприятие ${icon('up')}</a>`:
-    `<div class="actions"><a href="#menu" class="btn">К меню ${icon('down')}</a><a class="textlink" href="about.html#${key}">Как это выглядит ${icon('up')}</a></div>`}`;
+    `<div class="actions"><a href="#menu" class="btn">К меню ${icon('down')}</a><a class="textlink" href="money.html#${key==='corporate'?'simple':'formats'}">Подробнее ${icon('up')}</a></div>`}`;
   gallery($('#example'),[s.photo,s.detail]);
-  if(!about) renderMenu();
+  if(!about) $('#suggestion').textContent=s.menu;
   if(animate){
     appear($('#scenario'));
     appear($('#example'),18,0,50);
@@ -138,15 +138,10 @@ function direct(){
     $('.events').closest('section').scrollIntoView({behavior:'instant'});
   }
 }
-function renderMenu(){
-  $('#drinks').innerHTML=scenarios[currentEvent].menu.map(id=>{
-    const [name,desc,taste,label]=menu[id];
-    return `<article>${placeholder(label)}<small>${taste}</small><h3>${name}</h3><p>${desc}</p></article>`;
-  }).join('');
-}
 renderEvent(currentEvent);
 direct();
 window.addEventListener('hashchange',direct);
+}
 
 if('IntersectionObserver' in window){
   const reveal=new IntersectionObserver(entries=>{
@@ -186,12 +181,6 @@ function floating(kind, item){
  return `<svg class="drift ${kind}" viewBox="-58 -58 116 116">${item}</svg>`;
 }
 space.insertAdjacentHTML('beforeend',floating('lime',citrus)+floating('cube',ice)+floating('orange',citrus)+floating('chip',ice));
-if(!location.hash && !reduced.matches){
- document.body.classList.toggle('intro-motion',true);
- document.body.insertAdjacentHTML('afterbegin',`<div aria-hidden="true" class="opening"><div><div class="logo">${mark}</div></div></div>`);
- const opening=$('.opening');
- opening.addEventListener('animationend',e=>{if(e.target===opening)opening.remove()});
-}
 if(art){
   art.innerHTML=`<svg viewBox="0 0 460 485" fill="none" stroke="#190a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
     <defs>

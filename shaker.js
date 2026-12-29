@@ -1,3 +1,4 @@
+(()=>{
 
 'use strict';
 const ink='#190a2e', milk='#fffaf0', mint='#27efdb', lime='#e5ff04', pink='#ff388b';
@@ -169,14 +170,26 @@ function pose(t,attr,portrait=0){
 
 
 if(typeof document!=='undefined'){
+ const embedded=document.body.classList.contains('home');
  const stage=document.getElementById('stage');
- stage.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" style="overflow:visible" aria-hidden="true">${scene}</svg>`;
+ stage.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" overflow="visible" aria-hidden="true">${scene}</svg>`;
  const svg=stage.firstElementChild,button=document.getElementById('play');
  const logo=document.querySelector('.logo'),nav=document.querySelector('nav');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const sceneRoot=stage.closest('.billboard');
+ if(embedded){
+  sceneRoot.classList.add('ready');
+  // Give the hand-lettered title a deep ink edge without loading another asset.
+  const word=svg.querySelector('#nameArt > g > g');
+  const edge=word.firstElementChild.cloneNode(true);
+  edge.setAttribute('transform','translate(5 12)');
+  word.prepend(edge);
+ }
  let portrait=0,time=0;
  function draw(t){
   time=t;
   pose(t,update,portrait);
+  if(embedded) return;
   logo.style.opacity=clamp((4.92-t)/.38);
   nav.style.opacity=
     Math.max(clamp((4.98-t)/.35),clamp((t-6.28)/.4));
@@ -184,7 +197,7 @@ if(typeof document!=='undefined'){
  function size(){
   const {clientWidth:w,clientHeight:h}=stage;
   portrait=clamp(h/w-1);
-  const k=Math.max(1190/w,(h<520?990:1070)/h);
+  const k=embedded ? Math.max(1190/w,790/h) : Math.max(1190/w,(h<520?990:1070)/h);
   svg.setAttribute('viewBox',`${600-w*k/2} ${410-h*k/2} ${w*k} ${h*k}`);
  }
  size();
@@ -205,7 +218,20 @@ if(typeof document!=='undefined'){
  }
  button.hidden=false;
  button.addEventListener('click',replay);
- if(matchMedia('(prefers-reduced-motion: reduce)').matches) draw(6.8);
+ if(embedded){
+  const depth=()=>{
+   const r=sceneRoot.getBoundingClientRect();
+   const amount=motion.matches ? 0 : clamp(-r.top/r.height);
+   stage.style.transform='perspective(1050px) translateY('+(amount*27)+'%) translateZ('+(-amount*380)+'px) rotateX('+(amount*13)+'deg)';
+  };
+  window.addEventListener('scroll',depth,{passive:true});
+  window.addEventListener('resize',depth);
+  motion.addEventListener?.('change',()=>{depth();if(motion.matches){cancelAnimationFrame(frame);draw(6.8)}});
+  depth();
+ }
+ if(motion.matches || (embedded && location.hash)) draw(6.8);
  else replay();
 }
 
+
+})();

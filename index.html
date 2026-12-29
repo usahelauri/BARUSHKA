@@ -8,14 +8,14 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
   <title>Шипучий бар — выездной бар в Москве и области</title>
-  <meta name="description" content="Барный кейтеринг для корпоративов, свадеб, частных вечеров и презентаций. Меню, организация выезда и состав сметы.">
+  <meta name="description" content="Барный кейтеринг для корпоративов, свадеб, частных вечеров и презентаций. Коктейльные меню, кофе-точки и тематические бары в Москве и области.">
   <link rel="icon" href="assets/glass.svg">
   <link rel="stylesheet" href="style.css?v=11">
-  <script defer src="app.js?v=14"></script>
+  <script defer src="app.js?v=15"></script>
   <link rel="canonical" href="https://usahelauri.github.io/BARUSHKA/">
   <link rel="alternate" type="text/plain" href="llms.txt" title="О выездном баре">
-  <link rel="stylesheet" href="site.css?v=2">
-  <script defer src="consent.js?v=1"></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script defer src="consent.js?v=2"></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -55,7 +55,10 @@
         "Коктейльные мастер-классы",
         "Разработка коктейльной карты",
         "Лимонадный бар",
-        "Кофейная станция"
+        "Кофейная станция",
+        "Тематические бары",
+        "Брендирование бара",
+        "Безалкогольные коктейли"
       ],
       "areaServed": [
         "Москва",
@@ -65,95 +68,36 @@
         "@id": "https://usahelauri.github.io/BARUSHKA/#organization"
       },
       "url": "https://usahelauri.github.io/BARUSHKA/#services"
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://usahelauri.github.io/BARUSHKA/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Куда вы выезжаете?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Работаем в Москве и Московской области. Выезд в другие города согласуем отдельно. Расскажите по телефону или в Telegram, когда и где пройдёт мероприятие и сколько будет гостей."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Что потребуется от площадки?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Уточним, где можно работать, есть ли вода и розетки, когда можно заехать и разгрузиться. Если готовой барной зоны нет, подберём решение вместе с площадкой. После мероприятия уберём рабочее место и вывезем оборудование."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Кто привезёт посуду и лёд?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Мы можем включить их в смету. Если часть посуды уже есть на площадке, уточним количество и виды бокалов."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Можно изменить коктейли из примера меню?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Да. Расскажите, какие вкусы вам нравятся. Подберём сочетания, а на дегустации сможем, например, изменить сладость или добавить кислинку."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Что делать, если дата или адрес ещё неизвестны?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Назовите город и примерное число гостей. Дату и точный адрес можно согласовать позже."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Как подтвердить или перенести дату?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Менеджер подтвердит дату отдельно. При переносе свяжитесь с ним, чтобы проверить доступность команды на новый день и условия переноса по договору."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "От чего зависит стоимость?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "От меню, числа гостей, продолжительности работы и маршрута. Дополнительные услуги считаем отдельно."
-          }
-        }
-      ]
     }
   ]
 }</script>
+  <script defer src="shaker.js?v=3"></script>
 </head>
-<body id="top">
+<body id="top" class="home">
   <header id="navigation" tabindex="-1">
     <div class="wrap bar"><a class="logo" href="index.html" aria-label="Шипучка — барные мероприятия, на главную"><span class="wordmark"><img width="976" height="403" src="assets/shipuchka.webp" alt="ШИПУЧКА"></span><span class="tagline">барные мероприятия</span></a>
-      <nav id="nav" aria-label="Навигация по сайту"><a href="#events">События</a><a href="#menu">Меню</a><a href="#services">Услуги</a><a href="#price">Стоимость</a><a href="#faq">Вопросы</a><a href="about.html">О нас и работах</a></nav>
-      <div class="quick"><a class="outline call" href="tel:+79777711888" aria-label="Позвонить по номеру 8 977 771-18-88"><i data-icon="phone"></i>8 977 771-18-88</a><a class="round tg-icon" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @mixxxiko"><i data-icon="tg"></i></a></div>
+      <nav id="nav" aria-label="Навигация по сайту"><a href="index.html" aria-current="page">Главная</a><a href="money.html">Про деньги</a><a href="about.html">О нас</a></nav>
+      <div class="quick"><a class="btn contact-link" href="#contacts"><i data-icon="phone"></i>Как связаться</a></div>
       <button class="round mobile" aria-controls="nav" aria-expanded="false" aria-label="Меню сайта"><i data-icon="menu"></i></button>
     </div>
-    <noscript><div class="wrap plain-nav"><a href="#events">События</a><a href="#menu">Меню</a><a href="#services">Услуги</a><a href="#price">Стоимость</a><a href="#faq">Вопросы</a><a href="about.html">О нас и работах</a></div></noscript>
+    <noscript><div class="wrap plain-nav"><a href="index.html" aria-current="page">Главная</a><a href="money.html">Про деньги</a><a href="about.html">О нас</a></div></noscript>
   </header>
   <main>
-    <section class="hero wrap" aria-labelledby="name">
-      <div class="intro">
-        <div class="location"><i data-icon="pin"></i>Москва и Московская область</div>
-        <h1 id="name"><span>Шипучий</span> <span>бар<svg aria-hidden="true" viewBox="0 0 145 120"><path d="M5 41 92 3 65 39 138 19 25 109 56 60Z" fill="#42f8de" stroke="#1b0931" stroke-width="6" stroke-linejoin="round"/><path d="m18 41 57-26-8 9Z" fill="white"/></svg></span></h1>
-        <p>Выездной бар для корпоративов, свадеб,<br class="wide"> частных вечеров и презентаций.</p>
-        <div class="actions"><a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>Написать в Telegram</a>
-          <a class="textlink" href="#events">Выбрать событие <i data-icon="down"></i></a></div>
+    <section class="billboard" aria-labelledby="name">
+      <h1 id="name">Шипучий бар</h1>
+      <div id="stage" aria-hidden="true"></div>
+      <div class="shortcuts wrap">
+        <a href="#events"><i data-icon="corporate"></i>События</a>
+        <a href="#menu"><i data-icon="recipe"></i>Меню</a>
+        <a href="#services"><i data-icon="tools"></i>Услуги</a>
+        <a href="#partners"><i data-icon="stamp"></i>Партнёры</a>
       </div>
-      <div class="feature" data-gallery="cover"></div>
+      <button id="play" class="round" type="button" aria-label="Повторить заставку" title="Повторить заставку" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button>
     </section>
     <section class="wrap section" id="events">
       <h2 class="center">Выберите событие</h2>
-      <div class="events" role="group" aria-label="Формат мероприятия"><ul class="plain-list"><li><b>Корпоратив</b> · Если гости приходят одновременно, заранее подготовим первую подачу. Число барменов и точек подачи подберём под программу вечера.</li><li><b>Свадьба</b> · Подберём два коктейля по вкусам пары. Согласуем бокалы и оформление с декоратором.</li><li><b>Частный вечер</b> · Посмотрим, где удобнее поставить бар дома, в саду или в зале. Заранее обсудим место для льда и мойки посуды.</li><li><b>Презентация</b> · Предложим подачу в цветах бренда. Макеты стойки и меню согласуем до печати. Для пиковых часов рассчитаем число точек выдачи.</li></ul></div>
+      <p class="geo">Выездной бар в Москве и Московской области. Другие города — по согласованию.</p>
+      <div class="events" role="group" aria-label="Формат мероприятия"><ul class="plain-list"><li><b>Корпоратив</b> · Если гости приходят одновременно, заранее подготовим первую подачу. Число барменов и точек подачи подберём под программу вечера.</li><li><b>Свадьба</b> · Подберём два коктейля по вкусам пары. Согласуем бокалы и оформление с декоратором.</li><li><b>Частный вечер</b> · Посмотрим, где удобнее поставить бар дома, в саду или в зале. Заранее обсудим место для льда и мойки посуды.</li><li><b>Презентация</b> · Оформим бар в цветах бренда. Макеты стойки и меню согласуем до печати. Для пиковых часов рассчитаем число точек выдачи.</li></ul></div>
       <div class="split event-info">
         <div id="scenario"></div>
         <div id="example"></div>
@@ -161,13 +105,25 @@
     </section>
     <section class="wrap section" id="menu">
       <h2>Пример меню</h2>
-      <div id="drinks" class="grid"><ul class="plain-list"><li><b>Груша и шалфей</b> · Груша, лимон, шалфей, содовая</li><li><b>Грейпфрут и розмарин</b> · Грейпфрут, лайм, розмарин</li><li><b>Малина и базилик</b> · Малина, базилик, лимон, содовая</li><li><b>Маракуйя и лайм</b> · Маракуйя, лайм, ваниль</li></ul></div>
+      <p class="selection" id="suggestion" aria-live="polite">Напитки и подачу подберём под программу вашего события.</p>
+      <div id="drinks" class="grid">
+        <article><div class="photo" data-subject="Классика"><img class="sketch" src="assets/drawing.svg" alt="Пока рисуем" loading="lazy"></div><h3>Классика</h3><p>Маргарита, негрони, дайкири. Выберите любимые коктейли, а мы согласуем рецепты и подачу.</p></article>
+        <article><div class="photo" data-subject="Авторские коктейли"><img class="sketch" src="assets/drawing.svg" alt="Пока рисуем" loading="lazy"></div><h3>Авторские коктейли</h3><p>Соберём карту под ваш вкус и запрос. Начать можно с любимого фрукта, цвета или даже истории знакомства.</p></article>
+        <article><div class="photo" data-subject="Безалкогольная классика"><img class="sketch" src="assets/drawing.svg" alt="Пока рисуем" loading="lazy"></div><h3>Безалкогольная классика</h3><p>Домашние лимонады, фруктовые смузи, холодные чаи и коктейли без алкоголя.</p></article>
+        <article><div class="photo" data-subject="Кофе-точки"><img class="sketch" src="assets/drawing.svg" alt="Пока рисуем" loading="lazy"></div><h3>Кофе-точки</h3><p>Эспрессо и капучино для утренней встречи, айс-латте для летней террасы или кофе к десерту.</p></article>
+      </div>
     </section>
     <section class="wrap section" id="services" aria-labelledby="services-title">
       <h2 id="services-title">Дополнительные услуги</h2>
       <div class="service-layout">
         <div class="mix-art" aria-hidden="true"></div>
         <div class="service-list">
+          <div>
+            <i data-icon="corporate"></i>
+            <h3>Тематические бары</h3>
+            <p>Вечер с грузинским сомелье или японский бар с барменами в кимоно. Подберём напитки, оформление и костюмы под вашу тему.</p>
+            <a class="textlink more-theme" href="money.html#themes">Подробнее ↗</a>
+          </div>
           <div>
             <i data-icon="recipe"></i>
             <h3>Авторские коктейли и меню</h3>
@@ -180,7 +136,7 @@
           </div>
           <div>
             <i data-icon="cup"></i>
-            <h3>Лимонадный бар и кофейная станция</h3>
+            <h3>Лимонадный бар и кофе-точки</h3>
             <p>Можно выбрать один формат или совместить оба. Например, подать лимонады при встрече, а кофе — к десерту.</p>
           </div>
           <div>
@@ -196,33 +152,15 @@
         <a href="about.html#founders" class="textlink">Кто ведёт проект <i data-icon="up"></i></a>
       </aside>
     </section>
-    <section class="wrap section" id="price">
-      <h2>Сколько стоит выездной бар?</h2>
-      <p class="lead">Стоимость рассчитываем для каждого события. Можно заказать бар под ключ или пригласить только барменов.</p>
-      <div class="split estimate">
-        <div class="paper">
-          <h3>Что входит в смету</h3>
-          <dl>
-            <dt>Команда</dt><dd>Число барменов и время работы</dd>
-            <dt>Меню</dt><dd>Ингредиенты и количество порций каждого напитка</dd>
-            <dt>Оснащение</dt><dd>Посуда, лёд и оборудование с учётом того, что уже есть на площадке</dd>
-            <dt>Выезд</dt><dd>Доставка, разгрузка, монтаж и демонтаж</dd>
-            <dt>Отдельно</dt><dd>Выбранные дополнительные услуги и продление работы</dd>
-          </dl>
-          <div class="line total">Итого <b>По запросу</b></div>
-        </div>
-        <div>
-          <h3>Как заказать</h3>
-          <ol class="steps">
-            <li><b>Сообщите дату и число гостей</b>Уточните город и продолжительность мероприятия. Лучше связаться с нами за семь дней или раньше. Срочные заказы обсуждаем отдельно. Подготовка в короткий срок может обойтись дороже.</li>
-            <li><b>Обсудим площадку</b>Если есть барная стойка или рабочая поверхность, подстроимся под неё. Если места для работы нет, предложим варианты размещения и согласуем оснащение.</li>
-            <li><b>Согласуем меню и смету</b>Рекомендуем заранее попробовать напитки. После дегустации уточним рецепты и утвердим расходы.</li>
-            <li><b>Заключим договор</b>Размер и сроки предоплаты пропишем в договоре. Работаем с юридическими лицами и предоставляем закрывающие документы.</li>
-          </ol>
-          <p>В день события можно продлить работу бара. Время и стоимость согласуем на месте.</p>
-          <div class="actions"><a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>Обсудить смету</a><a class="textlink" href="tel:+79777711888"><i data-icon="phone"></i>Позвонить</a></div>
-        </div>
+    <section class="wrap section contacts" id="contacts" aria-labelledby="contact-title">
+      <span id="brief" aria-hidden="true"></span>
+      <h2 class="center" id="contact-title">Как связаться</h2>
+      <p>Для расчёта стоимости напишите нам в Telegram или позвоните. Подскажите город, примерную дату и число гостей.</p>
+      <div class="actions">
+        <a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>@mixxxiko</a>
+        <a class="outline call" href="tel:+79777711888" aria-label="Позвонить по номеру 8 977 771-18-88"><i data-icon="phone"></i>8 977 771-18-88</a>
       </div>
+      <p class="privacy">На сайте нет форм. Если вы напишете нам, мы используем ваши контакты для ответа. <a href="privacy.html#data">Как мы работаем с данными</a></p>
     </section>
     <section class="wrap section partners" id="partners">
       <h2 class="center">Генеральные партнёры</h2>
@@ -272,28 +210,6 @@
         </figure>
       </div>
     </section>
-    <section class="wrap section split questions" id="faq">
-      <div><h2>Частые вопросы</h2><div class="gallery" data-gallery="details"></div></div>
-      <div class="faq-list">
-        <details><summary>Куда вы выезжаете?</summary><p>Работаем в Москве и Московской области. Выезд в другие города согласуем отдельно. Расскажите по телефону или в Telegram, когда и где пройдёт мероприятие и сколько будет гостей.</p></details>
-        <details><summary>Что потребуется от площадки?</summary><p>Уточним, где можно работать, есть ли вода и розетки, когда можно заехать и разгрузиться. Если готовой барной зоны нет, подберём решение вместе с площадкой. После мероприятия уберём рабочее место и вывезем оборудование.</p></details>
-        <details><summary>Кто привезёт посуду и лёд?</summary><p>Мы можем включить их в смету. Если часть посуды уже есть на площадке, уточним количество и виды бокалов.</p></details>
-        <details><summary>Можно изменить коктейли из примера меню?</summary><p>Да. Расскажите, какие вкусы вам нравятся. Подберём сочетания, а на дегустации сможем, например, изменить сладость или добавить кислинку.</p></details>
-        <details><summary>Что делать, если дата или адрес ещё неизвестны?</summary><p>Назовите город и примерное число гостей. Дату и точный адрес можно согласовать позже.</p></details>
-        <details><summary>Как подтвердить или перенести дату?</summary><p>Менеджер подтвердит дату отдельно. При переносе свяжитесь с ним, чтобы проверить доступность команды на новый день и условия переноса по договору.</p></details>
-        <details><summary>От чего зависит стоимость?</summary><p>От меню, числа гостей, продолжительности работы и маршрута. Дополнительные услуги считаем отдельно.</p><a class="textlink" href="#price">Посмотреть состав сметы <i data-icon="up"></i></a></details>
-      </div>
-    </section>
-    <section class="wrap section contacts" id="contacts" aria-labelledby="contact-title">
-      <span id="brief" aria-hidden="true"></span>
-      <h2 class="center" id="contact-title">Связаться с нами</h2>
-      <p>Для расчёта стоимости напишите нам в Telegram или позвоните. Подскажите город, примерную дату и число гостей.</p>
-      <div class="actions">
-        <a class="btn telegram" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer"><i data-icon="tg"></i>@mixxxiko</a>
-        <a class="outline call" href="tel:+79777711888" aria-label="Позвонить по номеру 8 977 771-18-88"><i data-icon="phone"></i>8 977 771-18-88</a>
-      </div>
-      <p class="privacy">На сайте нет форм. Если вы напишете нам, мы используем ваши контакты для ответа. <a href="privacy.html#data">Как мы работаем с данными</a></p>
-    </section>
   </main>
   <footer class="wrap" id="requisites">
     <div class="identity"><a class="logo" href="index.html" aria-label="Шипучка — барные мероприятия, на главную"><span class="wordmark"><img width="976" height="403" src="assets/shipuchka.webp" alt="ШИПУЧКА"></span><span class="tagline">барные мероприятия</span></a><a class="back-top" href="#top">Наверх ↑</a></div>
@@ -305,7 +221,6 @@
         <summary>Реквизиты ИП</summary>
         <p><strong>ИП Квитаишвили Михаил</strong></p>
         <p>ИНН 201406843143<br>ОГРНИП 326508100705900</p>
-        <p>Межрайонная ИФНС России № 23 по Московской области</p>
         <a class="get-details" href="#contacts">Запросить реквизиты для договора</a>
       </details>
     </div>

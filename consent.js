@@ -56,7 +56,7 @@
   function refresh() {
     clearTimeout(timer);
     const v = read();
-    if (!v) { stop(); if (!info) show(); return; }
+    if (!v) { stop(); if (!info && id) show(); return; }
     panel.hidden = true;
     if (v.choice === 'yes') start(); else stop();
     timer = setTimeout(refresh,Math.min(86400000,v.at+lifetime-Date.now()+1));
