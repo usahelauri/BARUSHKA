@@ -241,3 +241,24 @@ figcaption .arrows{flex:none}
  .billboard .shortcuts{bottom:20px}
  .billboard #play{bottom:20px}
 }
+
+/* Авторские фотографии: фото не окрашиваются темой и не обрезаются в галерее. */
+.photo.real-photo{display:block;padding:0;gap:0;background:#171516;overflow:hidden}
+.photo.real-photo:before{display:none}
+.photo.real-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#cocktails{scroll-margin-top:26px}
+.portfolio{align-items:start}
+.portfolio [data-gallery]{margin-top:0}
+.portfolio .real-gallery-frame{aspect-ratio:4/5;background:#261b17;min-height:0}
+.real-gallery-frame .gallery-full{display:block;width:100%;height:100%;cursor:zoom-in}
+.real-gallery-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.gallery-note{font-size:14px;line-height:1.55;margin:20px 0 0;opacity:.86}
+.cocktail-link{margin-top:8px;display:inline-flex;font-size:16px}
+.about .founder>.founder-portrait{display:block;object-position:50% 45%;aspect-ratio:4/5}
+@media(min-width:1051px){
+ .about .founders .founder>.founder-portrait,.about .founders .founder>.photo{aspect-ratio:1.13}
+}
+@media(max-width:720px){
+ .about .founders .founder>.founder-portrait,.about .founders .founder>.photo{aspect-ratio:4/5}
+ .portfolio .real-gallery-frame{aspect-ratio:4/5}
+}

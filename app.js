@@ -80,7 +80,16 @@ function appear(el,dx=0,dy=18,delay=0){
     {duration:420,easing:'cubic-bezier(.22,.75,.22,1)',delay,fill:'backwards'});
 }
 const galleries={
-  cards:['Разворот коктейльной карты','Напиток и его описание в меню','Сезонная карта'],
+  cards:[
+    {src:'assets/cocktail-comic-01.webp',label:'Фар Длинношей · цветок во льду'},
+    {src:'assets/cocktail-comic-02.webp',label:'Дивад Старошкольный · вишня'},
+    {src:'assets/cocktail-comic-03.webp',label:'Салокин Знанноведич · бамбук'},
+    {src:'assets/cocktail-comic-04.webp',label:'Ашим Сладкоус · искры'},
+    {src:'assets/cocktail-comic-05.webp',label:'Ашим Сладкоус · Поти'},
+    {src:'assets/cocktail-comic-06.webp',label:'Салокин Знанноведич · тики'},
+    {src:'assets/cocktail-comic-07.webp',label:'Дивад Старошкольный · цветы'},
+    {src:'assets/cocktail-comic-08.webp',label:'Фар Длинношей · свадебная подача'}
+  ],
   events:['Выездной бар на мероприятии','Работа команды во время подачи','Сервировка для гостей'],
   team:['Команда за стойкой','Подготовка ингредиентов','Бармен в работе'],
   details:['Наша посуда','Барный инвентарь','Стойка на площадке']
@@ -98,9 +107,11 @@ function gallery(el, list){
   const frame=el.querySelector('.frame');
   function show(delta){
     index=(index+delta+list.length)%list.length;
-    frame.innerHTML=placeholder(list[index]);
+    const item=list[index], real=typeof item==='object'&&Boolean(item.src);
+    frame.classList.toggle('real-gallery-frame',real);
+    frame.innerHTML=real?`<a href="${item.src}" class="gallery-full" target="_blank" rel="noopener noreferrer" aria-label="Открыть фотографию: ${item.label}"><img src="${item.src}" alt="${item.label}" loading="lazy" decoding="async"></a>`:placeholder(item);
     if(delta) appear(frame.firstElementChild,0,0);
-    el.querySelector('.caption').innerHTML=`<small>0${index+1} / 0${list.length}</small><b>${list[index]}</b>`;
+    el.querySelector('.caption').innerHTML=`<small>${String(index+1).padStart(2,'0')} / ${String(list.length).padStart(2,'0')}</small><b>${real?item.label:item}</b>`;
   }
   el.querySelector('.prev').onclick=()=>show(-1);
   el.querySelector('.next').onclick=()=>show(1);
