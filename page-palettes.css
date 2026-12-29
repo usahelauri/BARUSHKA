@@ -1,0 +1,93 @@
+/* Individual page palettes. The Havana home page continues to use shared styles. */
+.money {
+  --ink:#081c3f; --havana:#174695; --cream:#fff8e4; --paper:#fff8e4;
+  --citrus:#ffcc48; --lime:#ffcc48; --mint:#83d8f4; --coral:#ff6845; --rule:#fff8e455;
+  background:#174695; color:var(--cream);
+}
+.money .space {
+ background:radial-gradient(ellipse at 66% 40%,#3686d366,transparent 58%),radial-gradient(ellipse at 4% 5%,#2d6bb866,transparent 45%),linear-gradient(158deg,#174695,#205aa4 58%,#102d64);
+}
+.money .space:before {background:repeating-conic-gradient(from 6deg at 72% 45%,#83d8f415 0deg 5deg,transparent 5.2deg 14deg,#fff8e412 14.2deg 15deg,transparent 15.1deg 28deg)}
+.money .space:after {background:radial-gradient(circle,#081c3f 1.65px,transparent 2.1px) 0 0/8px 8px}
+.money .space i {
+ box-shadow:inset 2px 3px 4px #fff7,inset -4px -6px 7px #83d8f470,0 6px 20px #081c3f30;
+ background:radial-gradient(ellipse 10% 6% at 24% 19%,#fff8e4 12%,#fff8e48c 64%,transparent 100%),radial-gradient(circle at 37% 13%,#fff 0 2%,transparent 3%),radial-gradient(ellipse 65% 58% at 66% 89%,#83d8f466,transparent 44%),radial-gradient(circle at 50% 50%,transparent 40%,#4b95d133 53%,#83d8f466 65%,#c5ecfbcc 70%,#a4d9f49c 72%);
+}
+.money .wordmark img {filter:url(assets/riviera-palette.svg#wordmark)}
+.money .photo {background:linear-gradient(140deg,#fff8e4,#ffcc48)}
+.money article:nth-child(2) .photo {background:linear-gradient(145deg,#cbeffc,#83d8f4)}
+.money article:nth-child(3) .photo {background:linear-gradient(145deg,#ffd3c2,#ff6845)}
+.money .photo:before {background:radial-gradient(circle,#081c3f 1.5px,transparent 1.9px) 0 0/7px 7px}
+.money .theme-block {background:#102d64}
+.money .formats .paper:last-child {background:#ffb29a}
+.money .formats a:hover,.money .cookie-panel a {color:#174695}
+.money .paper :focus-visible,.money .cookie-panel :focus-visible {outline-color:#174695}
+.money .shortcuts a:nth-child(4) {background:var(--cream)}
+.money .btn:hover {background:#ffe38e}
+.money .privacy span,.money .business p {color:var(--cream)}
+.money .opening {background:repeating-conic-gradient(#174695 0deg 8deg,#2863ac 8deg 15deg)}
+.money .space svg [stroke="#091f2c"] {stroke:#081c3f}
+.money .space svg [fill="#fff1d4"] {fill:#fff8e4}
+.money .space svg [fill="#73e0c1"] {fill:#83d8f4}
+.money .space svg [fill="#379c8e"] {fill:#4089d1}
+.money .space svg [fill="#e3f7ef"] {fill:#d9f1ff}
+.money .space .orange {color:#ff6845}
+.money .frame {background:var(--mint)}
+.money dd,.money dt {border-color:#081c3f40}
+
+/* Ivory, espresso, terracotta and antique gold: light vintage print on warm paper. */
+.about {
+ --ink:#301b16; --cream:#fff9ee; --paper:#fff9ee; --havana:#f1e2ca;
+ --citrus:#b99a52; --lime:#b99a52; --mint:#c79056; --coral:#c95232; --rule:#301b1640;
+ background:#f1e2ca; color:var(--ink);
+}
+.about .space {
+ background:radial-gradient(ellipse at 69% 39%,#fff9eeaa,transparent 58%),radial-gradient(ellipse at 4% 5%,#d9b98277,transparent 45%),linear-gradient(158deg,#f1e2ca,#f8ead5 58%,#e2c9a6);
+}
+.about .space:before {background:repeating-conic-gradient(from 6deg at 72% 45%,#b99a521c 0deg 5deg,transparent 5.2deg 14deg,#fff9ee36 14.2deg 15deg,transparent 15.1deg 28deg)}
+.about .space:after {background:radial-gradient(circle,#301b16 1.5px,transparent 2px) 0 0/8px 8px;opacity:.19}
+.about .space i {
+ opacity:.52;box-shadow:inset 2px 3px 4px #fff9eeaa,inset -4px -6px 7px #c7905666,0 6px 20px #301b1624;
+ background:radial-gradient(ellipse 10% 6% at 24% 19%,#fff9ee 12%,#fff9ee8c 64%,transparent 100%),radial-gradient(circle at 37% 13%,#fff 0 2%,transparent 3%),radial-gradient(ellipse 65% 58% at 66% 89%,#d4b47755,transparent 44%),radial-gradient(circle at 50% 50%,transparent 40%,#b99a5233 53%,#c7905655 65%,#fff9eecc 70%,#e8c5919c 72%);
+}
+.about .space b {background:#b99a52}
+.about .space svg [stroke="#091f2c"] {stroke:#301b16}
+.about .space svg [fill="#fff1d4"] {fill:#fff9ee}
+.about .space svg [fill="#73e0c1"] {fill:#d7b67a}
+.about .space svg [fill="#379c8e"] {fill:#a67a45}
+.about .space svg [fill="#e3f7ef"] {fill:#fff9ee}
+.about .space .lime {color:#b99a52}
+.about .space .orange {color:#c95232}
+.about .drift {filter:drop-shadow(3px 5px 0 #301b1644)}
+.about .wordmark img {filter:url(assets/ivory-palette.svg#wordmark)}
+.about .logo {color:var(--ink)}
+.about h1 {filter:drop-shadow(.038em .062em 0 #b99a52)}
+.about h1 span {color:var(--ink);text-shadow:0 .032em #fff9ee,0 -.032em #fff9ee,.032em 0 #fff9ee,-.032em 0 #fff9ee,.024em .024em #fff9ee,-.024em -.024em #fff9ee}
+.about h2 {color:var(--ink);text-shadow:2px 3px #cbb077}
+.about .location svg,.about .actions .textlink .icon {color:#8c4b24}
+.about .intro p,.about .selection,.about .business p,.about .privacy span {color:var(--ink)}
+.about .photo {background:linear-gradient(140deg,#fff9ee,#cfb16d)}
+.about .founder+.founder .photo,.about .portfolio>div+div .photo,.about article:nth-child(2) .photo {background:linear-gradient(145deg,#fbe4b6,#c79056)}
+.about article:nth-child(3) .photo {background:linear-gradient(145deg,#f7d0ad,#c95232)}
+.about .photo:before {background:radial-gradient(circle,#301b16 1.5px,transparent 1.9px) 0 0/7px 7px}
+.about .frame {background:#d7b67a}
+.about .feature:before {background:repeating-linear-gradient(45deg,#301b1633 0 2px,transparent 2px 5px),#b99a52e6}
+.about .founder small,.about .caption small,.about .cookie-panel a {color:#8b4226}
+.about .btn:hover {background:#ddbf76}
+.about .textlink,.about .privacy a,.about .policies button,.about .back-top,.about .legal a,.about .legal button,.about .get-details,.about .policies a {color:#6c3d24}
+.about nav a:hover,.about nav a[aria-current],.about .textlink:hover,.about #requisites a:hover,.about .policies button:hover,.about .privacy a:hover {color:#8b4226}
+.about .paper :focus-visible,.about .cookie-panel :focus-visible,.about :focus-visible {outline-color:#8b4226}
+.about .shortcuts a:nth-child(4) {background:var(--cream)}
+.about .outline:hover,.about .outline[aria-pressed=true] {background:#fff9ee;color:var(--ink);border-color:var(--ink)}
+.about .opening {background:repeating-conic-gradient(#f1e2ca 0deg 8deg,#d9bc85 8deg 15deg)}
+.about summary:after {color:#8c572e}
+.about dd,.about dt {border-color:#301b1640}
+.about .sticky .to-nav {background:var(--paper)}
+@media(max-width:980px){
+ .about #nav.open {background:#301b16;color:#fff9ee}
+ .about #nav.open a {color:#fff9ee}
+ .about #nav.open a[aria-current],.about #nav.open a:hover {color:#e1c27c}
+}
+/* Gallery placeholders inserted by the shared script use the page's own artwork. */
+.money img.sketch[src$="/drawing.svg"] {content:url(assets/drawing-riviera.svg)}
+.about img.sketch[src$="/drawing.svg"] {content:url(assets/drawing-ivory.svg)}
