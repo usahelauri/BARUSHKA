@@ -262,3 +262,7 @@ figcaption .arrows{flex:none}
  .about .founders .founder>.founder-portrait,.about .founders .founder>.photo{aspect-ratio:4/5}
  .portfolio .real-gallery-frame{aspect-ratio:4/5}
 }
+
+/* Сохраняем полную фотографию и реплики, в том числе на телефоне. */
+#drinks article .real-photo{aspect-ratio:3/2}
+#drinks article .real-photo img{object-fit:contain;object-position:center}
