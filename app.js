@@ -78,14 +78,14 @@ function appear(el,dx=0,dy=18,delay=0){
     {duration:420,easing:'cubic-bezier(.22,.75,.22,1)',delay,fill:'backwards'});
 }
 const galleries={
-  cover:['Стойка и команда','Коктейли крупным планом','Гости у бара'],
+  cover:['Коктейли «Шипучки»','Коктейли крупным планом','Гости у бара'],
   cards:['Разворот коктейльной карты','Напиток и его описание в меню','Сезонная карта'],
   events:['Выездной бар на мероприятии','Работа команды во время подачи','Сервировка для гостей'],
   team:['Команда за стойкой','Подготовка ингредиентов','Бармен в работе'],
   details:['Наша посуда','Барный инвентарь','Стойка на площадке']
 };
 function placeholder(label){
-  return `<div class="photo">${icon('camera')}<span>Место для фото</span><strong>${label}</strong></div>`;
+  return `<div class="photo" data-subject="${label}"><img class="sketch" src="assets/drawing.svg" alt="Пока рисуем" loading="lazy"></div>`;
 }
 function gallery(el, list, cover=false){
   let index=0, start;
@@ -100,7 +100,7 @@ function gallery(el, list, cover=false){
     const art=cover && index===0;
     frame.innerHTML=art?'<img src="assets/pop.webp" fetchpriority="high" width="1140" height="912" alt="Комиксная иллюстрация с двумя коктейлями">':placeholder(list[index]);
     if(delta) appear(frame.firstElementChild,delta*32,0);
-    el.querySelector('.caption').innerHTML=`<small>0${index+1} / 0${list.length}</small><b>${art?'Место для фото · '+list[index]:list[index]}</b>`;
+    el.querySelector('.caption').innerHTML=`<small>0${index+1} / 0${list.length}</small><b>${list[index]}</b>`;
   }
   el.querySelector('.prev').onclick=()=>show(-1);
   el.querySelector('.next').onclick=()=>show(1);

@@ -63,3 +63,8 @@ body:has(.cookie-panel:not([hidden])) .sticky{display:none}
 .legal p{font-size:16px;line-height:1.7;max-width:none;margin:8px 0 14px}
 .legal section{border-top:1px solid var(--rule);margin-top:32px;padding-top:28px}
 .legal .links{display:flex;flex-wrap:wrap;gap:14px 24px}
+
+/* Рисованный анонс до публикации фотографии. */
+.photo>.sketch{display:block;width:94%;height:88%;max-width:385px;object-fit:contain;position:absolute;inset:0;margin:auto;transform:rotate(-5deg)}
+.photo:before{background:radial-gradient(circle,#210048 1.5px,transparent 1.9px) 0 0/7px 7px;mask-image:radial-gradient(ellipse,transparent 22%,black 87%);opacity:.28}
+article:nth-child(even) .sketch,.portfolio>div+div .sketch{transform:rotate(4deg)}
