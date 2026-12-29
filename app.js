@@ -52,7 +52,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('#nav').classLi
 document.body.insertAdjacentHTML('beforeend', `<div class="sticky" role="group" aria-label="Быстрые действия" hidden>
   <a class="btn to-nav" href="#navigation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16M5 15l7-7 7 7m-7-7v13"/></svg><span>К навигации</span></a>
   <a class="btn dock-tg" href="https://t.me/mixxxiko" target="_blank" rel="noopener noreferrer" aria-label="ТГ — написать в Telegram @mixxxiko">${icon('tg')}ТГ</a>
-  <a class="btn dock-phone" href="tel:+79939191383" aria-label="Позвонить по номеру 8 993 919-13-83">${icon('phone')}</a>
+  <a class="btn dock-phone" href="tel:+79777711888" aria-label="Позвонить по номеру 8 977 771-18-88">${icon('phone')}</a>
 </div>`);
 $$('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 document.body.insertAdjacentHTML('afterbegin',`<div class="space" aria-hidden="true">${'<i></i>'.repeat(14)}${'<b></b>'.repeat(7)}</div>`);
