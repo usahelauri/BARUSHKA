@@ -74,18 +74,57 @@ const defs=`<defs>
 <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="4" cy="4" r="2.1" fill="${ink}"/></pattern>
 <clipPath id="pour"><path id="edge"/></clipPath>
 </defs>`;
+
+ // Edge illustrations have their own transforms, independent of the shaker.
+ const bubble=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r/20})">
+ <circle r="20" fill="#915afa" stroke="${ink}" stroke-width="3"/>
+ <path d="M-15 5Q2 22 17-5Q15 12 3 16Q-11 17-15 5" fill="${mint}"/>
+ <path d="M-13-4Q-10-12-5-12M3-14h1" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`;
+ const coupe=`<g stroke="${ink}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="${milk}" d="M-105-56H105Q93 2 9 23L6 89 56 105V114H-56V105L-6 89-9 23Q-93 2-105-56Z"/>
+ <path fill="#66d5ed" stroke="none" d="M-9 108 2 95 39 108ZM2 78V23L-6 19 6 19Z"/>
+ <path fill="${pink}" stroke-width="4" d="M-91-43Q-53-33-4-44T90-43Q71-2 0 12Q-69-1-91-43Z"/>
+ <path fill="url(#dots)" stroke="none" d="M-65-25Q-13-18 77-37Q62-11 1 8Q-45-5-65-25Z"/>
+ <path d="M-69-32Q-55-16-37-14M-23-9l3 1M-29 107h12" stroke="white" fill="none"/>
+ <path d="M-12-33 85-102" stroke-width="5"/>
+ <circle r="24" cx="47" cy="-78" fill="#ff3464"/>
+ <path d="M42-85Q28-121 2-116" fill="none" stroke-width="5"/>
+ <path d="M17-113Q9-141-25-125Q-7-104 17-113Z" fill="${lime}" stroke-width="4"/>
+ <path d="M31-76Q30-82 35-86" stroke="white" fill="none"/>
+ </g>`;
+ const tall=`<g stroke="${ink}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M-20 1-42-126-88-144" fill="none" stroke-width="21"/>
+ <path d="M-20 1-42-126-88-144" fill="none" stroke-width="12" stroke="white"/>
+ <path d="M-20 1-42-126-88-144" fill="none" stroke-width="12" stroke="${pink}" stroke-dasharray="11 13" stroke-linecap="butt"/>
+ <path d="M-67-78H67L53 110Q0 122-53 110Z" fill="#d9ffff"/>
+ <path d="M-55-47Q-31-59-5-48T55-47L43 92Q-1 104-43 92Z" stroke-width="4" fill="${mint}"/>
+ <path d="M-45 47Q-25 64 43 23L39 89Q0 98-39 89Z" stroke="none" fill="url(#dots)"/>
+ <g transform="translate(-18 -32) scale(.43) rotate(25)">${ice}</g>
+ <g transform="translate(20 5) scale(.4) rotate(-23)">${ice}</g>
+ <g transform="translate(54 -72) scale(.62)">${citrus}</g>
+ <path d="M-40-1-37 34M-35 48v8M-30 105h31" fill="none" stroke="white" stroke-width="7"/>
+ <g fill="#fff" stroke-width="3"><circle cx="7" cy="61" r="7"/><circle cx="-11" cy="32" r="5"/><circle cx="25" cy="76" r="4"/></g>
+ </g>`;
+ const marginArt=seq(2,i=>`<g id="margin${i}">
+ <path d="M-32-275 119-147 47-153 198-76-65-118ZM-50 13 117 8 25 36 182 54-41 122ZM-42 224 151 121 60 196 121 179-38 341Z" fill="#daafff" opacity=".23"/>
+ <path d="M-11-195 114-123-22-167ZM-10 42 79 32-19 69ZM-12 249 118 160-16 285Z" fill="${i?mint:lime}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>
+ ${bubble(127,-40,24)}${bubble(82,-78,11)}${bubble(67,117,15)}${bubble(111,101,7)}
+ </g>`);
+
 const sparks=[[180,280,1.3],[456,112,.7],[790,130,.9],[1013,420,1.1],[221,753,.85],[757,753,.7],[928,703,1.4],[347,384,.8],[1092,204,.75],[78,454,.6]];
 const scene=`${defs}
 <g transform="translate(600 410)">
-<circle r="1150" fill="url(#g)"/>
+<circle r="1750" fill="url(#g)"/>
 <path fill="#e1a1ff" opacity=".135" d="${seq(32,i=>{let a=i*PI/16,b=a+.035+.057*(i%3)/2;return `M0 0L${2900*cos(a)} ${2900*sin(a)} ${2900*cos(b)} ${2900*sin(b)}Z`})}"/>
-<circle r="830" stroke="url(#dots)" fill="none" stroke-width="630" opacity=".36"/>
+<circle r="1130" stroke="url(#dots)" fill="none" stroke-width="1230" opacity=".36"/>
 </g>
+${marginArt}
+<g id="coupe">${coupe}</g><g id="tall">${tall}</g>
 <g id="flash" stroke="${ink}" stroke-linejoin="round" stroke-width="7"><path fill="${pink}" d="${sun(17,325,195)}"/><path fill="url(#dots)" stroke="none" d="${sun(17,313,180)}"/><path fill="${lime}" d="${sun(12,265,131)}"/></g>
 <g id="fruit">${citrus}</g><g id="cube">${ice}</g>
 ${sparks.map((v,i)=>`<g id="spark${i}">${star}</g>`).join('')}
-<g id="speed" stroke="${ink}" stroke-width="4" fill="${milk}" stroke-linejoin="round">
-${seq(2,i=>`<path transform="scale(${i?-1:1} 1)" d="M140-90 330-110 156-63ZM160-27 393-5 138-13ZM146 40 310 83 152 67Z"/>`)}</g>
+<g id="speed" stroke="${ink}" stroke-width="3.5" fill="${milk}" stroke-linejoin="round">
+${seq(2,i=>`<path transform="scale(${i?-1:1} 1)" d="M127-175 140-127 133 105ZM157-97 167-83 160 147ZM182-150 190-128 184-26Z"/>`)}</g>
 <g id="tin">${cocktail}</g><g id="hat">${cap}</g>
 <g id="flow" stroke-linecap="round" fill="none">
 <path id="rim" stroke="${ink}" stroke-width="46"/>
@@ -98,25 +137,28 @@ ${seq(2,i=>`<path transform="scale(${i?-1:1} 1)" d="M140-90 330-110 156-63ZM160-
 ${seq(26,i=>`<g id="drop${i}"><path d="M0-23Q22 10 0 11Q-20 10 0-23" stroke="${ink}" stroke-width="4" fill="${[mint,lime,mint,pink][i%4]}"/><circle cx="-3" r="3" fill="white"/></g>`)}`;
 const clamp=x=>Math.max(0,Math.min(x,1));
 const mix=(x,y,k)=>x+(y-x)*k;
-function pose(t,attr,portrait=0){
+function pose(t,attr,portrait=0,viewWidth=1260,viewHeight=840){
  const step=(a,b)=>clamp((t-a)/(b-a));
  const smooth=(a,b)=>{let r=step(a,b);return r*r*(3-2*r)};
  const move=(id,x,y,angle=0,s=1)=>attr(id,'transform',`translate(${x} ${y}) rotate(${angle}) scale(${Math.max(.0001,s)})`);
  const fade=(id,k)=>attr(id,'opacity',clamp(k));
  const intro=1-Math.pow(1-step(0,.52),3);
- const shake=smooth(.41,.65)*(1-smooth(1.48,1.78)),wave=sin((t-.5)*23);
+ const shake=smooth(.52,.67)*(1-smooth(1.48,1.66)),wave=sin((t-.52)*21.6);
  const tip=smooth(1.66,2.4), exit=smooth(4.62,5.17),p=step(2.56,4.52),travel=p*p*(3-2*p);
- const a=mix(mix(24+shake*wave*16,-129-80*travel,tip),-308,exit);
- const x=mix(mix(600+shake*wave*122,255+674*travel,tip),1050,exit);
- const y=mix(mix(402+(1-intro)*790+shake*wave*54,235-24*sin(PI*travel),tip),-15,exit)-51*sin(PI*tip);
+ // The SVG's local -Y axis points from the base to the cap.
+ const tilt=24, axis=tilt*PI/180, stroke=(95+portrait*32)*shake*wave;
+ const a=mix(mix(tilt,-129-80*travel,tip),-308,exit);
+ const x=mix(mix(600+stroke*sin(axis),255+674*travel,tip),1050,exit);
+ const y=mix(mix(410+(1-intro)*790-stroke*cos(axis),235-24*sin(PI*travel),tip),-15,exit)-51*sin(PI*tip);
  const z=mix(1.18+portrait*.4,.81,tip)*(1-exit);
  fade('tin',1-smooth(4.98,5.17));
  move('flash',600,405,t*7,(.92+.08*wave*shake)*intro*(1-tip));
  move('tin',x,y,a,z);
- const toss=smooth(1.54,2.2);
+ const toss=smooth(1.66,2.21);
  move('hat',x+442*toss,y-546*toss-130*sin(toss*PI),a+410*toss,z*(1-.5*toss));
  fade('hat',1-smooth(1.87,2.18));
- move('speed',600,403,19+wave*3,shake*(.92+.08*wave));
+ move('speed',600,410,tilt,1.01+portrait*.36);
+ fade('speed',shake*(1-.5*wave*wave));
  const sx=x+174*z*sin(a*PI/180),sy=y-174*z*cos(a*PI/180);
  const tx=60+1080*travel,ty=562+22*sin(t*16);
  const stream=step(2.27,2.56),tail=step(4.53,4.81);
@@ -135,7 +177,11 @@ function pose(t,attr,portrait=0){
  const edge=32+1140*travel;
  attr('edge','d',`M-50 400H${edge-52} Q${edge+16} 480 ${edge} 533T${edge-7} 624T${edge-8} 780H-50Z`);
  const bounce=sin(PI*smooth(4.48,4.94));
- attr('nameArt','transform',`translate(600 ${592-176*smooth(4.79,5.32)}) scale(${1+.043*bounce}) translate(-600 -592)`);
+ const wide=clamp((viewWidth-1190)/610);
+ const settle=smooth(4.79,5.32);
+ const titleWidth=1+.026*bounce+settle*Math.min(.35,viewWidth*.958/1060-1);
+ const titleHeight=1+.026*bounce+settle*(.17+wide*.035+.16*portrait);
+ attr('nameArt','transform',`translate(600 ${592-176*settle}) scale(${titleWidth} ${titleHeight}) translate(-600 -592)`);
  const splash=smooth(2.49,2.65)*(1-smooth(4.5,4.83));
  move('spray',tx,ty,18*sin(22*t),splash*(.88+.12*sin(28*t)));
  for(let i=0;i<26;i++){
@@ -147,23 +193,43 @@ function pose(t,attr,portrait=0){
   const u=step(start,start+duration)-1;
   return 1+2.9*u*u*u+1.9*u*u;
  };
+ // Anchor the barware to the actual edges, including very wide screens.
+ const first=intro*(1-smooth(1.62,2.27));
+ const accents=1-smooth(4.40,5.03)+smooth(5.9,6.4);
+ const extra=Math.min(275,Math.max(0,(viewHeight-840)*.34));
+ const side=viewWidth/2;
+ const corner=233+extra;
+ const leftPop=pop(5.99),rightPop=pop(5.88);
+ const half=side-116-wide*50-portrait*37;
+ const glassScale=.71+.095*wide+.28*portrait+.17*first;
+ move('coupe',600-half-62*(1-leftPop)+34*first,410+corner+34-71*first,-18+6*leftPop+sin(4*t)*first*6,glassScale*(first+leftPop));
+ move('tall',600+half+57*(1-rightPop)-36*first,410-corner+4+143*first,17-4*rightPop+cos(4*t)*first*5,glassScale*(first+rightPop));
+ for(let i=0;i<2;i++){
+  const sign=i?1:-1;
+  const offset=settle*(243*(1-clamp((viewWidth-1550)/240)));
+  const x=600+sign*(side+5);
+  const y=410+sign*(offset+extra*.6);
+  const scale=.86+.19*wide-settle*.10;
+  attr('margin'+i,'transform',`translate(${x} ${y}) scale(${-sign*scale} ${sign*scale})`);
+  fade('margin'+i,accents);
+ }
  if(t<4.5){
   const garnish=(1-smooth(1.55,2.23))*intro;
   move('fruit',261-(71+portrait*54)*shake,251+22*sin(t*3),t*66,garnish*1.12);
   move('cube',907+(101+portrait*35)*shake,312+22*cos(t*4),-t*50,garnish);
  }else{
   const left=pop(5.85),right=pop(6.01);
-  const gap=portrait*90;
-  move('fruit',321-62*left,342-(149+gap)*left,102*left,1.15*left);
-  move('cube',846+91*right,503+(138+gap)*right,-80+98*right,1.28*right);
+  const gap=extra;
+  move('fruit',321-(62+wide*118)*left,342-(168+gap)*left,102*left,1.15*left);
+  move('cube',846+(91+wide*111)*right,503+(165+gap)*right,-80+98*right,1.16*right);
  }
- const points=[[122,240,1.05],[422,174,.85],[690,214,1.15],[1006,171,.95],[216,620,.86],[740,676,.72],[1095,591,1.12],[410,676,1.24],[880,246,.61],[560,587,.64]];
+ const points=[[149,212,.76],[414,143,.85],[674,189,1.15],[943,136,.95],[264,616,.86],[741,695,.72],[1053,623,.77],[410,674,1.24],[856,200,.61],[560,628,.64]];
  sparks.forEach(([xx,yy,s],i)=>{
   if(t<5.2){
    move('spark'+i,xx,yy,sin(t*4+i)*16,s*(.63+.34*sin(t*5+i*4))*intro*(1-smooth(4.43,4.95)));
   }else{
    const [px,py,scale]=points[i],k=pop(6.08+i*.035,.32);
-   move('spark'+i,px,410+(py-410)*k*(1+.37*portrait),25*(1-k)+8*sin(i),scale*k);
+   move('spark'+i,600+(px-600)*(1+((i===0||i===6) ? .31 : .17)*wide),410+(py-410)*k*(1+extra/330),25*(1-k)+8*sin(i),scale*k);
   }
  });
 }
@@ -185,10 +251,10 @@ if(typeof document!=='undefined'){
   edge.setAttribute('transform','translate(5 12)');
   word.prepend(edge);
  }
- let portrait=0,time=0;
+ let portrait=0,time=0,viewWidth,viewHeight;
  function draw(t){
   time=t;
-  pose(t,update,portrait);
+  pose(t,update,portrait,viewWidth,viewHeight);
   if(embedded) return;
   logo.style.opacity=clamp((4.92-t)/.38);
   nav.style.opacity=
@@ -198,6 +264,7 @@ if(typeof document!=='undefined'){
   const {clientWidth:w,clientHeight:h}=stage;
   portrait=clamp(h/w-1);
   const k=embedded ? Math.max(1190/w,790/h) : Math.max(1190/w,(h<520?990:1070)/h);
+  viewWidth=w*k;viewHeight=h*k;
   svg.setAttribute('viewBox',`${600-w*k/2} ${410-h*k/2} ${w*k} ${h*k}`);
  }
  size();
