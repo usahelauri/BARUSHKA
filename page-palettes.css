@@ -91,3 +91,9 @@
 /* Gallery placeholders inserted by the shared script use the page's own artwork. */
 .money img.sketch[src$="/drawing.svg"] {content:url(assets/drawing-riviera.svg)}
 .about img.sketch[src$="/drawing.svg"] {content:url(assets/drawing-ivory.svg)}
+
+/* Internal sections appear immediately; the animated main hero is unchanged. */
+.money h1 span,.about h1 span,.about .hero .feature{animation:none}
+@media(max-width:980px){
+ .money .space i,.about .space i,.money .space b,.about .space b,.money .space .drift,.about .space .drift{animation:none!important}
+}

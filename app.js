@@ -73,6 +73,7 @@ function sticky(){
 sticky();
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const internalPage=document.body.matches('.money,.about');
 function appear(el,dx=0,dy=18,delay=0){
   if(reduced.matches || !el.animate) return;
   el.animate([{opacity:0,translate:`${dx}px ${dy}px`},{opacity:1,translate:'0 0'}],
@@ -144,11 +145,14 @@ window.addEventListener('hashchange',direct);
 }
 
 if('IntersectionObserver' in window){
+  const revealStarted=performance.now();
   const reveal=new IntersectionObserver(entries=>{
     for(const entry of entries){
       if(!entry.isIntersecting) continue;
       const el=entry.target;
       reveal.unobserve(el);
+      // На внутренних страницах уже видимый контент показываем сразу.
+      if(internalPage&&(matchMedia('(max-width:980px)').matches||performance.now()-revealStarted<350))continue;
       if(el.getBoundingClientRect().top<0 || el.contains(document.activeElement)) continue;
       if(el.matches('.events,.portfolio,.brands,.founders,#drinks')){
         [...el.children].forEach((item,i)=>appear(item,0,20,i*65));
@@ -305,4 +309,38 @@ if(art){
   window.addEventListener('pageshow',refresh);
   document.fonts?.ready.then(reflow);
   updateScene();
+}
+
+// Warm only the site's own navigation, after the current page has loaded.
+// Native prefetch is a low-priority hint; navigation remains a regular link.
+if(document.body.matches('.home,.money,.about')){
+  const pendingPages=new Set();
+  const connection=navigator.connection;
+  function warmPage(link){
+    if(connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType||''))return;
+    const url=new URL(link.href,location.href);
+    const here=new URL(location.href);
+    if(url.origin!==location.origin || !/\/(?:index|money|about)\.html$/.test(url.pathname))return;
+    if(url.pathname===here.pathname || (here.pathname.endsWith('/')&&url.pathname===here.pathname+'index.html'))return;
+    url.hash='';url.search='';
+    if(pendingPages.has(url.href))return;
+    pendingPages.add(url.href);
+    const hint=document.createElement('link');
+    hint.rel='prefetch';hint.href=url.href;hint.as='document';
+    hint.setAttribute('fetchpriority','low');
+    document.head.append(hint);
+  }
+  const links=[...document.querySelectorAll('#nav a')];
+  links.forEach(link=>{
+    link.addEventListener('pointerenter',()=>warmPage(link),{passive:true});
+    link.addEventListener('focus',()=>warmPage(link),{passive:true});
+    link.addEventListener('touchstart',()=>warmPage(link),{passive:true});
+  });
+  function warmIdle(){
+    const run=()=>links.forEach(warmPage);
+    if('requestIdleCallback' in window)window.requestIdleCallback(run,{timeout:2500});
+    else setTimeout(run,1200);
+  }
+  if(document.readyState==='complete')warmIdle();
+  else window.addEventListener('load',warmIdle,{once:true});
 }
