@@ -1,7 +1,7 @@
 (()=>{
 
 'use strict';
-const ink='#190a2e', milk='#fffaf0', mint='#27efdb', lime='#e5ff04', pink='#ff388b';
+const ink='#091f2c', milk='#fff1d4', mint='#73e0c1', lime='#ffc35a', pink='#ff6953';
 const {sin,cos,PI}=Math;
 const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const glyphs={
@@ -20,7 +20,7 @@ function lettering(){
  for(const ch of 'ШИПУЧИЙ БАР'){
   if(ch===' '){x+=30;continue}
   const [width,d]=glyphs[ch],i=letters.length;
-  letters.push({d,x,y:[0,1,-2,3,1,-1,1,-2,2,-1][i],color:[mint,milk,milk,lime,milk,mint,milk,lime,milk,mint][i]});
+  letters.push({d,x,y:[0,1,-2,3,1,-1,1,-2,2,-1][i],color:[mint,milk,milk,mint,milk,milk,mint,lime,lime,lime][i]});
   x+=width+5;
  }
  const layer=(outline,size,flat)=>letters.map(({d,x,y,color})=>`<path transform="translate(${x} ${y})" d="${d}" fill="${flat||color}" stroke="${outline}" stroke-width="${size}"/>`).join('');
@@ -43,12 +43,12 @@ const star=`<path d="M0-36Q4-4 26 0Q4 4 0 36Q-5 4-26 0Q-5-4 0-36Z" fill="${milk}
 const cocktail=`<g stroke="${ink}" stroke-linejoin="round" stroke-linecap="round">
 <path d="M-50-176H50V-145C90-126 111-100 109-54L77 217Q73 236 0 236T-77 217L-109-54Q-113-116-50-145Z" fill="url(#chrome)" stroke-width="10"/>
 <path d="M-101-56Q-104-115-44-138L-30-135Q-68-114-65-57L-48 209-64 203Z" fill="#fff" stroke="none"/>
-<path d="M-89 1-50 26-38 103-78 90ZM-74 126-40 161-39 202-66 195Z" fill="#8deedd" stroke="none"/>
+<path d="M-89 1-50 26-38 103-78 90ZM-74 126-40 161-39 202-66 195Z" fill="#a2ead7" stroke="none"/>
 <path d="M-42-126Q-57-113-62-84L-49-91Q-45-111-42-126ZM31-135Q84-118 87-77L48-88ZM-88 18 98-30 94 6-84 48ZM-72 135 80 86 76 129-67 173Z" fill="url(#dots)" stroke="none"/>
 <path d="M-109-71Q0-50 109-71L108-44Q0-22-108-44Z" fill="url(#chrome)" stroke-width="7"/>
 <path d="M-99-63Q-37-52 8-55M-59 212Q-9 225 48 215" fill="none" stroke="white" stroke-width="6"/>
 <path d="M-75 201Q-3 226 76 201M-96-31Q-59-22-28-23M66-32 99-38M68-17 46 177M58 93 48 184" stroke-width="4" fill="none"/>
-<path d="M-51-153Q0-143 51-153L54-142Q0-128-54-142Z" stroke-width="5" fill="#aec5f8"/>
+<path d="M-51-153Q0-143 51-153L54-142Q0-128-54-142Z" stroke-width="5" fill="#a6ddd2"/>
 <ellipse cy="-175" rx="51" ry="11" fill="${ink}" stroke-width="5"/>
 <ellipse cy="-173" rx="41" ry="6" fill="${mint}" stroke-width="2"/>
 <g transform="translate(0 70) rotate(-8)">
@@ -64,30 +64,30 @@ const cap=`<g stroke="${ink}" stroke-width="8" fill="url(#chrome)">
 </g>`;
 
 
-const citrus=`<g stroke="${ink}" stroke-width="6"><circle r="71" fill="${lime}"/><circle r="59" stroke-width="3" fill="#ffffcd"/>
+const citrus=`<g stroke="${ink}" stroke-width="6"><circle r="71" fill="${lime}"/><circle r="59" stroke-width="3" fill="#fff1d4"/>
 ${seq(8,i=>`<path transform="rotate(${i*45})" d="M-1-8-17-47Q0-54 17-47L1-8Z" fill="${lime}" stroke-width="2"/>`)}
 <path d="M-55-35Q-38-63-13-63" stroke="white" fill="none"/></g>`;
-const ice=`<g stroke="${ink}" stroke-width="6" stroke-linejoin="round"><path fill="${mint}" d="M-54-32-20-62 48-50 60 17 30 55-39 44Z"/><path fill="#48aaee" d="M21-17 48-50 60 17 30 55Z"/><path fill="#d4fff8" d="M-54-32-20-62 48-50 21-17Z"/><path fill="none" stroke="white" stroke-width="9" d="M-30 20-37-15-12-10"/></g>`;
+const ice=`<g stroke="${ink}" stroke-width="6" stroke-linejoin="round"><path fill="${mint}" d="M-54-32-20-62 48-50 60 17 30 55-39 44Z"/><path fill="#379c8e" d="M21-17 48-50 60 17 30 55Z"/><path fill="#d2f6e8" d="M-54-32-20-62 48-50 21-17Z"/><path fill="none" stroke="white" stroke-width="9" d="M-30 20-37-15-12-10"/></g>`;
 const defs=`<defs>
-<linearGradient id="chrome">${['7769ce','3f2a76','89a8fd','d5fbff','ffffff','829de1','40326e','1e1343','544494','efffff','50e5f8'].map((c,i)=>`<stop offset="${[0,8,11,26,41,43,59,61,83,86,98][i]}%" stop-color="#${c}"/>`).join('')}</linearGradient>
-<radialGradient id="g"><stop stop-color="#ae5bf9"/><stop offset=".45" stop-color="#7123d7"/><stop offset="1" stop-color="#380c8c"/></radialGradient>
+<linearGradient id="chrome">${['317c75','163a43','84cabe','d5f7ea','ffffff','79b8ad','255057','091f2c','387b74','effff8','73e0c1'].map((c,i)=>`<stop offset="${[0,8,11,26,41,43,59,61,83,86,98][i]}%" stop-color="#${c}"/>`).join('')}</linearGradient>
+<radialGradient id="g"><stop stop-color="#3d9386"/><stop offset=".45" stop-color="#075951"/><stop offset="1" stop-color="#07343b"/></radialGradient>
 <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="4" cy="4" r="2.1" fill="${ink}"/></pattern>
 <clipPath id="pour"><path id="edge"/></clipPath>
 </defs>`;
 
  // Edge illustrations have their own transforms, independent of the shaker.
  const bubble=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r/20})">
- <circle r="20" fill="#915afa" stroke="${ink}" stroke-width="3"/>
+ <circle r="20" fill="#27877b" stroke="${ink}" stroke-width="3"/>
  <path d="M-15 5Q2 22 17-5Q15 12 3 16Q-11 17-15 5" fill="${mint}"/>
  <path d="M-13-4Q-10-12-5-12M3-14h1" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`;
  const coupe=`<g stroke="${ink}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
  <path fill="${milk}" d="M-105-56H105Q93 2 9 23L6 89 56 105V114H-56V105L-6 89-9 23Q-93 2-105-56Z"/>
- <path fill="#66d5ed" stroke="none" d="M-9 108 2 95 39 108ZM2 78V23L-6 19 6 19Z"/>
+ <path fill="#73e0c1" stroke="none" d="M-9 108 2 95 39 108ZM2 78V23L-6 19 6 19Z"/>
  <path fill="${pink}" stroke-width="4" d="M-91-43Q-53-33-4-44T90-43Q71-2 0 12Q-69-1-91-43Z"/>
  <path fill="url(#dots)" stroke="none" d="M-65-25Q-13-18 77-37Q62-11 1 8Q-45-5-65-25Z"/>
  <path d="M-69-32Q-55-16-37-14M-23-9l3 1M-29 107h12" stroke="white" fill="none"/>
  <path d="M-12-33 85-102" stroke-width="5"/>
- <circle r="24" cx="47" cy="-78" fill="#ff3464"/>
+ <circle r="24" cx="47" cy="-78" fill="#ff6953"/>
  <path d="M42-85Q28-121 2-116" fill="none" stroke-width="5"/>
  <path d="M17-113Q9-141-25-125Q-7-104 17-113Z" fill="${lime}" stroke-width="4"/>
  <path d="M31-76Q30-82 35-86" stroke="white" fill="none"/>
@@ -96,7 +96,7 @@ const defs=`<defs>
  <path d="M-20 1-42-126-88-144" fill="none" stroke-width="21"/>
  <path d="M-20 1-42-126-88-144" fill="none" stroke-width="12" stroke="white"/>
  <path d="M-20 1-42-126-88-144" fill="none" stroke-width="12" stroke="${pink}" stroke-dasharray="11 13" stroke-linecap="butt"/>
- <path d="M-67-78H67L53 110Q0 122-53 110Z" fill="#d9ffff"/>
+ <path d="M-67-78H67L53 110Q0 122-53 110Z" fill="#e2f5ee"/>
  <path d="M-55-47Q-31-59-5-48T55-47L43 92Q-1 104-43 92Z" stroke-width="4" fill="${mint}"/>
  <path d="M-45 47Q-25 64 43 23L39 89Q0 98-39 89Z" stroke="none" fill="url(#dots)"/>
  <g transform="translate(-18 -32) scale(.43) rotate(25)">${ice}</g>
@@ -106,7 +106,7 @@ const defs=`<defs>
  <g fill="#fff" stroke-width="3"><circle cx="7" cy="61" r="7"/><circle cx="-11" cy="32" r="5"/><circle cx="25" cy="76" r="4"/></g>
  </g>`;
  const marginArt=seq(2,i=>`<g id="margin${i}">
- <path d="M-32-275 119-147 47-153 198-76-65-118ZM-50 13 117 8 25 36 182 54-41 122ZM-42 224 151 121 60 196 121 179-38 341Z" fill="#daafff" opacity=".23"/>
+ <path d="M-32-275 119-147 47-153 198-76-65-118ZM-50 13 117 8 25 36 182 54-41 122ZM-42 224 151 121 60 196 121 179-38 341Z" fill="#73e0c1" opacity=".23"/>
  <path d="M-11-195 114-123-22-167ZM-10 42 79 32-19 69ZM-12 249 118 160-16 285Z" fill="${i?mint:lime}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>
  ${bubble(127,-40,24)}${bubble(82,-78,11)}${bubble(67,117,15)}${bubble(111,101,7)}
  </g>`);
@@ -115,7 +115,7 @@ const sparks=[[180,280,1.3],[456,112,.7],[790,130,.9],[1013,420,1.1],[221,753,.8
 const scene=`${defs}
 <g transform="translate(600 410)">
 <circle r="1750" fill="url(#g)"/>
-<path fill="#e1a1ff" opacity=".135" d="${seq(32,i=>{let a=i*PI/16,b=a+.035+.057*(i%3)/2;return `M0 0L${2900*cos(a)} ${2900*sin(a)} ${2900*cos(b)} ${2900*sin(b)}Z`})}"/>
+<path fill="#73e0c1" opacity=".135" d="${seq(32,i=>{let a=i*PI/16,b=a+.035+.057*(i%3)/2;return `M0 0L${2900*cos(a)} ${2900*sin(a)} ${2900*cos(b)} ${2900*sin(b)}Z`})}"/>
 <circle r="1130" stroke="url(#dots)" fill="none" stroke-width="1230" opacity=".36"/>
 </g>
 ${marginArt}

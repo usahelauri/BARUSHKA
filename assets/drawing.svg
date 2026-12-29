@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" stroke="#190a2e" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" stroke="#091f2c" stroke-linejoin="round" stroke-linecap="round">
 <title>Пока рисуем</title>
 <defs><path id="bubble" d="M92 159C32 157 19 118 48 94C26 55 95 27 136 44C164 6 236 23 247 42C301 21 370 49 346 91C380 114 347 157 309 151C295 182 229 187 205 171L155 209L163 173Q119 188 92 159Z"/></defs>
-<use href="#bubble" fill="#190a2e" transform="translate(4 7)" stroke-width="7"/>
-<use href="#bubble" fill="#fffaf0" stroke-width="6"/>
-<g fill="#c0ff32" stroke-width="4">
+<use href="#bubble" fill="#091f2c" transform="translate(4 7)" stroke-width="7"/>
+<use href="#bubble" fill="#fff1d4" stroke-width="6"/>
+<g fill="#ffc35a" stroke-width="4">
 <path d="M65 34 28 8 21 24ZM52 47 8 42 13 57ZM347 159 370 191 384 177ZM359 147 392 161 394 144Z"/>
 </g>
-<g fill="#190a2e" stroke-width="1.7" fill-rule="evenodd" transform="translate(136 54) skewX(-9)">
+<g fill="#091f2c" stroke-width="1.7" fill-rule="evenodd" transform="translate(136 54) skewX(-9)">
 <path d="M0 4 29 0V39L19 42V11L10 12V40L0 43ZM34 9 40 2 58 0 65 6V33L59 40 40 43 34 37ZM44 12V32L54 30V10ZM71 3 81 0V16L94 0 102 4 87 22 101 36 93 43 81 28V40L71 43ZM105 43 113 4 127 0 137 39 126 43 125 35 116 36 115 41ZM117 28 123 26 120 12Z"/>
 </g>
-<g transform="translate(79 110) skewX(-9)" fill="#190a2e" stroke-width="1.8" fill-rule="evenodd">
+<g transform="translate(79 110) skewX(-9)" fill="#091f2c" stroke-width="1.8" fill-rule="evenodd">
 <path d="M0 2 24 -2 32 4 31 19 24 26 11 30 11 41 0 44ZM11 11 11 21 20 17 20 9ZM37 3 47 0 47 21 59 1 69 -2 69 40 59 44 59 21 46 41 37 44ZM105 0 102 11 89 11 87 31 104 28 102 39 82 44 75 37 76 8 84 1ZM108 3 119 -1 126 17 134 -1 144 1 128 40 114 44 116 33 120 32ZM147 2 175 -2 173 9 158 11 158 17 170 15 169 24 158 26 158 32 175 28 173 39 147 44ZM179 43 182 3 193 -1 201 17 211 1 221 -2 224 39 213 43 211 19 200 33 192 21 190 41Z"/>
 </g>
 <g transform="translate(317 116) rotate(34)" stroke-width="4">
-<path fill="#fcb7d8" d="M-12 0V-101Q-12-114 0-114T12-101V0Z"/>
-<path fill="#c0ff32" d="M-12-86H12V0L0 26-12 0Z"/>
-<path fill="#54f7d8" d="M-13-98H13V-85H-13Z"/>
-<path fill="#fffaf0" d="M-12 0 0-5 12 0 0 26Z"/>
+<path fill="#ff6953" d="M-12 0V-101Q-12-114 0-114T12-101V0Z"/>
+<path fill="#ffc35a" d="M-12-86H12V0L0 26-12 0Z"/>
+<path fill="#73e0c1" d="M-13-98H13V-85H-13Z"/>
+<path fill="#fff1d4" d="M-12 0 0-5 12 0 0 26Z"/>
 <path d="M0-83V-5M-4 17H4L0 26Z" stroke-width="3"/>
 </g></svg>

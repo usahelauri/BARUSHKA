@@ -165,15 +165,15 @@ $$('details').forEach(el=>el.ontoggle=()=>{
 // Общие векторные детали фона и иллюстрации. Никаких внешних запросов.
 const art = $('.mix-art');
 const space = $('.space');
-const citrus = `<g stroke="#190a2e" stroke-width="4" stroke-linejoin="round">
- <circle r="50" fill="currentColor"/><circle r="42" stroke-width="2" fill="#fff6c4"/>
+const citrus = `<g stroke="#091f2c" stroke-width="4" stroke-linejoin="round">
+ <circle r="50" fill="currentColor"/><circle r="42" stroke-width="2" fill="#fff1d4"/>
  <g fill="currentColor" stroke-width="1.8">${Array.from({length:8},(_,i)=>`<path transform="rotate(${i*45})" d="M-2-7-13-33Q0-40 13-33L2-7Q0-4-2-7Z"/>`).join('')}</g>
  <path d="M-28-28Q-18-40-4-40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
  </g>`;
-const ice = `<g stroke="#190a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
- <path fill="#70fcec" d="M-39-29Q-43-25-40-18L-29 31Q-28 37-21 39L20 46Q26 47 30 42L47 20Q49 17 47 10L37-32Q36-38 28-39L-10-45Q-16-46-20-43Z"/>
- <path fill="#45b7e5" stroke-width="3" d="M14-18L36-35 47 14 26 42Z"/>
- <path fill="#e1fff9" stroke-width="3" d="M-39-26L-14-44 33-37 14-18Z"/>
+const ice = `<g stroke="#091f2c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#73e0c1" d="M-39-29Q-43-25-40-18L-29 31Q-28 37-21 39L20 46Q26 47 30 42L47 20Q49 17 47 10L37-32Q36-38 28-39L-10-45Q-16-46-20-43Z"/>
+ <path fill="#379c8e" stroke-width="3" d="M14-18L36-35 47 14 26 42Z"/>
+ <path fill="#e3f7ef" stroke-width="3" d="M-39-26L-14-44 33-37 14-18Z"/>
  <path fill="none" stroke="white" stroke-width="7" d="M-21 14-27-13-13-10M-18 25l1 1"/>
  <path stroke-width="2.5" d="M19 30 6 28M21 23 10 21"/>
  </g>`;
@@ -182,22 +182,22 @@ function floating(kind, item){
 }
 space.insertAdjacentHTML('beforeend',floating('lime',citrus)+floating('cube',ice)+floating('orange',citrus)+floating('chip',ice));
 if(art){
-  art.innerHTML=`<svg viewBox="0 0 460 485" fill="none" stroke="#190a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  art.innerHTML=`<svg viewBox="0 0 460 485" fill="none" stroke="#091f2c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
     <defs>
-      <pattern id="tone" patternUnits="userSpaceOnUse" width="10" height="10"><circle cx="4" cy="4" r="2" fill="#190a2e" stroke="none"/></pattern>
+      <pattern id="tone" patternUnits="userSpaceOnUse" width="10" height="10"><circle cx="4" cy="4" r="2" fill="#091f2c" stroke="none"/></pattern>
       <clipPath id="tumbler"><path d="M155 225H335L314 425Q310 441 288 441H202Q182 441 176 425Z"/></clipPath>
     </defs>
     <g class="burst">
-      <path d="M38 157 137 192 172 93 227 174 308 76 307 163 422 136 372 225 456 254 378 288 433 378 336 363 350 451 255 403 182 474 149 395 46 436 85 345 6 334 67 276 10 233 82 230Z" fill="#c0ff32"/>
+      <path d="M38 157 137 192 172 93 227 174 308 76 307 163 422 136 372 225 456 254 378 288 433 378 336 363 350 451 255 403 182 474 149 395 46 436 85 345 6 334 67 276 10 233 82 230Z" fill="#ffc35a"/>
       <path d="M76 178 201 277 355 135 313 273 438 254 307 332 325 429 228 362 80 410 173 314 22 331 157 269Z" fill="url(#tone)" stroke="none"/>
     </g>
-    <ellipse cx="244" cy="452" rx="120" ry="15" fill="#190a2e" stroke="none"/>
-    <path d="M144 215H346L324 428Q322 453 292 453H198Q168 453 166 428Z" fill="#fff9ed" stroke-width="8"/>
+    <ellipse cx="244" cy="452" rx="120" ry="15" fill="#091f2c" stroke="none"/>
+    <path d="M144 215H346L324 428Q322 453 292 453H198Q168 453 166 428Z" fill="#fff1d4" stroke-width="8"/>
     <g clip-path="url(#tumbler)">
-      <path fill="#b1fff1" d="M144 219H350V445H144Z" stroke="none"/>
+      <path fill="#b6f0df" d="M144 219H350V445H144Z" stroke="none"/>
       <g class="juice">
-        <path d="M140 255Q185 235 239 253T350 250V451H140Z" fill="#ff6699"/>
-        <path d="M146 288Q236 363 341 279V450H146Z" fill="#f43182" stroke="none"/>
+        <path d="M140 255Q185 235 239 253T350 250V451H140Z" fill="#ff6953"/>
+        <path d="M146 288Q236 363 341 279V450H146Z" fill="#d94e39" stroke="none"/>
         <path d="M149 345 331 294 328 450H150Z" fill="url(#tone)" opacity=".55" stroke="none"/>
       </g>
     </g>
@@ -205,31 +205,31 @@ if(art){
     <g class="rock"><g transform="rotate(-23) scale(.93)">${ice}</g></g>
     <g class="rock"><g transform="rotate(-5) scale(.7)">${ice}</g></g>
     <g clip-path="url(#tumbler)">
-      <g class="fizz" stroke-width="3" fill="#ffb5d3">
+      <g class="fizz" stroke-width="3" fill="#ffab95">
         <circle cx="205" cy="310" r="6"/><circle cx="290" cy="382" r="9"/><circle cx="270" cy="363" r="4"/><circle cx="269" cy="401" r="5"/>
       </g>
     </g>
     <path d="M145 215H344" stroke-width="12"/>
     <path d="M166 243 179 355M183 375l1 9" stroke="#fff" stroke-width="10"/>
     <path d="M207 440h78" stroke-width="3"/>
-    <path class="stream" d="M207 130Q245 125 246 165L248 445" stroke="#190a2e" stroke-width="17"/>
-    <path class="stream" d="M207 130Q245 125 246 165L248 445" stroke="#ff78a6" stroke-width="9"/>
+    <path class="stream" d="M207 130Q245 125 246 165L248 445" stroke="#091f2c" stroke-width="17"/>
+    <path class="stream" d="M207 130Q245 125 246 165L248 445" stroke="#ff6953" stroke-width="9"/>
     <g class="shaker"><g transform="translate(209 130) rotate(-66)">
-      <path d="M-48-175H48L59-50H-59Z" fill="#51e9db" stroke-width="7"/>
-      <path d="M18-171H46L57-52H27Z" fill="#4785e7" stroke="none"/>
+      <path d="M-48-175H48L59-50H-59Z" fill="#73e0c1" stroke-width="7"/>
+      <path d="M18-171H46L57-52H27Z" fill="#379c8e" stroke="none"/>
       <path d="M-50-109 51-154 54-122-52-77Z" fill="url(#tone)" stroke="none"/>
       <path d="M-26-156-29-81" stroke="#fff" stroke-width="12"/>
-      <path d="M-57-52Q-58-24-20-19H20Q57-24 57-52Z" fill="#abfff2"/>
-      <rect x="-63" y="-62" width="126" height="15" rx="6" fill="#fff9ed"/>
-      <rect x="-24" y="-22" width="48" height="23" rx="5" fill="#54f7d8"/>
+      <path d="M-57-52Q-58-24-20-19H20Q57-24 57-52Z" fill="#b6f0df"/>
+      <rect x="-63" y="-62" width="126" height="15" rx="6" fill="#fff1d4"/>
+      <rect x="-24" y="-22" width="48" height="23" rx="5" fill="#73e0c1"/>
       <path d="M-42-178H42M-2-15H15" stroke-width="4"/>
     </g></g>
-    <g transform="translate(320 204) scale(1.16)" color="#c0ff32"><g class="garnish">${citrus}</g></g>
-    <g stroke-width="4" fill="#fff9ed">
+    <g transform="translate(320 204) scale(1.16)" color="#ffc35a"><g class="garnish">${citrus}</g></g>
+    <g stroke-width="4" fill="#fff1d4">
       <path d="M344 61l7 25 22 7-22 8-7 27-9-27-21-8 21-7Z"/>
       <path d="M101 283l6 19 18 7-18 6-6 19-6-19-18-6 18-7Z"/>
     </g>
-    <path d="m43 58-26-12m18 31-20-2m108-46-5-21M382 195l30-6m-33 25 17 8" stroke="#fff9ed" stroke-width="7"/>
+    <path d="m43 58-26-12m18 31-20-2m108-46-5-21M382 195l30-6m-33 25 17 8" stroke="#fff1d4" stroke-width="7"/>
   </svg>`;
   const rocks=[...art.querySelectorAll('.rock')], juice=art.querySelector('.juice');
   const streams=[...art.querySelectorAll('.stream')], garnish=art.querySelector('.garnish');
