@@ -98,7 +98,7 @@ function gallery(el, list){
   function show(delta){
     index=(index+delta+list.length)%list.length;
     frame.innerHTML=placeholder(list[index]);
-    if(delta) appear(frame.firstElementChild,delta*32,0);
+    if(delta) appear(frame.firstElementChild,0,0);
     el.querySelector('.caption').innerHTML=`<small>0${index+1} / 0${list.length}</small><b>${list[index]}</b>`;
   }
   el.querySelector('.prev').onclick=()=>show(-1);
@@ -122,7 +122,7 @@ function renderEvent(key,animate=false){
   if(!about) $('#suggestion').textContent=s.menu;
   if(animate){
     appear($('#scenario'));
-    appear($('#example'),18,0,50);
+    appear($('#example'),0,8,50);
   }
   sticky();
 }

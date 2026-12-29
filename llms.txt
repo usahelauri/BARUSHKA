@@ -9,7 +9,7 @@
 - [Услуги](https://usahelauri.github.io/BARUSHKA/#services) — бармены, коктейльные карты, брендирование, лимонадный бар, кофе и мастер-классы.
 - [Генеральные партнёры](https://usahelauri.github.io/BARUSHKA/#partners) — Fresh Harvest, Nectresso, CollCreat.
 - [Про деньги](https://usahelauri.github.io/BARUSHKA/money.html) — «Корпоративчик без пафоса», «Индивидуальный подход», «Грандиозное торжество». Форматы отличаются подачей, оборудованием и организацией. Фиксированных цен нет.
-- [Тематические бары](https://usahelauri.github.io/BARUSHKA/money.html#themes) — примеры дополнительных услуг «Грузия» с грузинским сомелье и «Япония» с барменами в кимоно.
+- [Тематические бары](https://usahelauri.github.io/BARUSHKA/money.html#themes) — примеры дополнительных услуг «Грузия» с грузинским сомелье, «Япония» с барменами в кимоно и «Новый год» с барменами в костюмах эльфов.
 - [Смета](https://usahelauri.github.io/BARUSHKA/money.html#price) — индивидуальный расчёт по меню, числу гостей, времени и маршруту. Желательно обратиться минимум за семь дней. Срочные заказы обсуждаются отдельно.
 - [Ответы на вопросы](https://usahelauri.github.io/BARUSHKA/money.html#faq)
 - [Команда и опыт](https://usahelauri.github.io/BARUSHKA/about.html) — концепции мероприятий приведены как примеры.

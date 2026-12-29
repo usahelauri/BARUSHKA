@@ -261,14 +261,20 @@ if(typeof document!=='undefined'){
     Math.max(clamp((4.98-t)/.35),clamp((t-6.28)/.4));
  }
  function size(){
-  const {clientWidth:w,clientHeight:h}=stage;
+  const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
   portrait=clamp(h/w-1);
   const k=embedded ? Math.max(1190/w,790/h) : Math.max(1190/w,(h<520?990:1070)/h);
   viewWidth=w*k;viewHeight=h*k;
   svg.setAttribute('viewBox',`${600-w*k/2} ${410-h*k/2} ${w*k} ${h*k}`);
  }
  size();
- window.addEventListener('resize',()=>{size();draw(time)});
+ let resizeFrame=0;
+ const scheduleResize=()=>{
+  if(resizeFrame)return;
+  resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;size();draw(time)});
+ };
+ if('ResizeObserver' in window)new ResizeObserver(scheduleResize).observe(stage);
+ else window.addEventListener('resize',scheduleResize,{passive:true});
  const elements=new Map([...svg.querySelectorAll('[id]')].map(el=>[el.id,el]));
  const update=(id,key,value)=>elements.get(id).setAttribute(key,value);
  let frame;
@@ -286,15 +292,10 @@ if(typeof document!=='undefined'){
  button.hidden=false;
  button.addEventListener('click',replay);
  if(embedded){
-  const depth=()=>{
-   const r=sceneRoot.getBoundingClientRect();
-   const amount=motion.matches ? 0 : clamp(-r.top/r.height);
-   stage.style.transform='perspective(1050px) translateY('+(amount*27)+'%) translateZ('+(-amount*380)+'px) rotateX('+(amount*13)+'deg)';
-  };
-  window.addEventListener('scroll',depth,{passive:true});
-  window.addEventListener('resize',depth);
-  motion.addEventListener?.('change',()=>{depth();if(motion.matches){cancelAnimationFrame(frame);draw(6.8)}});
-  depth();
+  // The hero is a flat, full-width composition. Scrolling moves the entire
+  // section normally instead of folding a clipped SVG plane into perspective.
+  // This avoids visible side/bottom seams and removes work on every scroll.
+  motion.addEventListener?.('change',()=>{if(motion.matches){cancelAnimationFrame(frame);draw(6.8)}});
  }
  if(motion.matches || (embedded && location.hash)) draw(6.8);
  else replay();

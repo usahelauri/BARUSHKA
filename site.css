@@ -103,8 +103,8 @@ article:nth-child(even) .sketch,.portfolio>div+div .sketch{transform:rotate(4deg
 .billboard.ready h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .billboard #stage{
  position:absolute;inset:0 0 102px;pointer-events:none;
- mask-image:linear-gradient(transparent 0%,black 10%,black 92%,transparent 100%);
- transform-origin:50% 50%
+ mask-image:linear-gradient(transparent 0%,black 10%,black 90%,transparent 100%);
+ overflow:hidden;contain:paint
 }
 .billboard #stage>svg{width:100%;height:100%;display:block}
 .billboard #play{position:absolute;right:5.8%;bottom:36px;background:var(--paper);color:var(--ink);box-shadow:3px 4px var(--ink)}
@@ -147,7 +147,7 @@ article:nth-child(even) .sketch,.portfolio>div+div .sketch{transform:rotate(4deg
 .theme-block{margin-top:38px;padding:clamp(20px,3vw,44px);background:#083e42;border:3px solid var(--ink);border-radius:22px;box-shadow:var(--shadow)}
 .theme-block>h3{font-size:clamp(28px,3vw,46px);color:var(--lime)}
 .theme-block p{max-width:69ch}
-.themes{grid-template-columns:repeat(2,minmax(0,1fr));margin:30px 0 10px;gap:5%}
+.themes{grid-template-columns:repeat(3,minmax(0,1fr));margin:30px 0 10px;gap:clamp(16px,2.4vw,36px)}
 .themes .photo{aspect-ratio:2}
 .themes h3{color:var(--mint)}
 @media(max-width:1050px){
@@ -159,7 +159,7 @@ article:nth-child(even) .sketch,.portfolio>div+div .sketch{transform:rotate(4deg
 @media(max-width:980px){
  .home{--header-size:98px}
  .billboard #play{right:4%}
- .billboard .shortcuts{width:78%}
+ .billboard .shortcuts{width:min(78%,calc(100% - 104px))}
  .shortcuts a{font-size:15px;gap:6px;padding:10px 12px}
 }
 @media(max-width:780px){
@@ -167,7 +167,7 @@ article:nth-child(even) .sketch,.portfolio>div+div .sketch{transform:rotate(4deg
  .billboard{height:clamp(525px,calc(90svh - var(--header-size)),775px)}
  .billboard #stage{bottom:165px}
  .billboard #play{top:12px;right:16px;width:42px;height:42px}
- .shortcuts,.billboard .shortcuts{width:min(89%,480px);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .shortcuts,.billboard .shortcuts{width:min(89%,480px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  .shortcuts a{min-height:51px}
  .money-intro .shortcuts{width:100%}
  .themes{grid-template-columns:1fr;gap:16px}
@@ -185,3 +185,59 @@ article:nth-child(even) .sketch,.portfolio>div+div .sketch{transform:rotate(4deg
 }
 @media(prefers-reduced-motion:reduce){.shortcuts a{transition:none}}
 
+
+/* Responsive stability: keep the artwork, its frame and controls inside their
+   own sizing context even during transitions and at narrow browser widths. */
+html{max-width:100%;overflow-x:clip}
+body,main,.wrap,.event-info,.event-info>*,.portfolio>div,.themes>article,.formats>.paper{min-width:0}
+figure,.gallery,.frame{min-width:0;max-width:100%}
+.frame{position:relative;overflow:hidden;contain:paint;clip-path:inset(0 round 10px)}
+.frame>.photo{min-height:0;width:100%;height:100%;overflow:hidden;contain:paint}
+.photo{contain:paint}
+.photo>.sketch{width:90%;height:84%;object-fit:contain;max-width:100%;max-height:100%}
+figcaption{min-width:0}
+figcaption .caption{min-width:0;overflow-wrap:anywhere}
+figcaption .arrows{flex:none}
+.billboard #stage{width:100%;max-width:100%;transform:none}
+.billboard .shortcuts{box-sizing:border-box;margin-inline:auto;max-width:calc(100% - 28px)}
+.shortcuts a{min-width:0;text-align:center;overflow-wrap:anywhere}
+.shortcuts .icon{flex-shrink:0}
+@media(min-width:781px) and (max-width:1100px){
+ .themes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+ .billboard .shortcuts{width:min(89%,480px)}
+ .billboard #stage{bottom:165px}
+}
+@media(max-width:720px){
+ .wrap{width:min(calc(100% - 32px),510px)}
+ .frame{clip-path:inset(0 round 8px)}
+ .section .frame{min-height:0}
+ .feature{transform:none;width:100%;margin-inline:auto}
+ .feature figure{box-shadow:4px 5px var(--ink)}
+ .feature:hover figure{rotate:none;translate:none}
+ .bar .mobile{width:42px;height:42px}
+ .bar .quick{min-width:0}
+ .bar .contact-link{max-width:100%;white-space:normal;text-align:center}
+ .event-info>*,.portfolio [data-gallery]{max-width:100%}
+ .mix-art::after{height:clamp(170px,28svh,240px)}
+ .mix-art svg{max-width:100%;top:12svh}
+ .space i:nth-child(n+7),.space b:nth-of-type(n+4){display:none}
+ .space i,.space b,.drift{animation:none!important;filter:none}
+ .space:after{opacity:.24}
+}
+@media(max-width:365px){
+ .wrap{width:calc(100% - 24px)}
+ .shortcuts a{font-size:14px;gap:5px;padding:8px 5px}
+ .shortcuts .icon{width:1.05em;height:1.05em}
+ figcaption .round{width:36px;height:36px}
+ .bar .logo{--width:clamp(85px,29vw,98px)}
+ .bar .contact-link{font-size:11px;padding:9px 6px}
+ .sticky .btn{font-size:12px;padding-inline:8px}
+}
+@media(max-height:650px) and (min-width:781px){
+ .billboard{height:clamp(390px,calc(100svh - var(--header-size)),690px)}
+ .billboard #stage{bottom:82px}
+ .billboard .shortcuts{bottom:20px}
+ .billboard #play{bottom:20px}
+}
