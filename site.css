@@ -264,5 +264,5 @@ figcaption .arrows{flex:none}
 }
 
 /* Сохраняем полную фотографию и реплики, в том числе на телефоне. */
-#drinks article .real-photo{aspect-ratio:3/2}
+#drinks article .real-photo{aspect-ratio:2/3}
 #drinks article .real-photo img{object-fit:contain;object-position:center}
