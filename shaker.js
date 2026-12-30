@@ -112,6 +112,31 @@ const defs=`<defs>
  </g>`);
 
 const sparks=[[180,280,1.3],[456,112,.7],[790,130,.9],[1013,420,1.1],[221,753,.85],[757,753,.7],[928,703,1.4],[347,384,.8],[1092,204,.75],[78,454,.6]];
+// Each cell is an independent drawing. Coordinates are in the 512px art grid.
+const endTime=11.36;
+const sheets=['gorilla-tiger','giraffe-panda','crew-motion','panda-rescue'];
+const actor=(name,sheet)=>`<g id="${name}"><svg id="${name}Cell" x="-256" y="-502" width="512" height="512" overflow="hidden"><image href="assets/${sheets[sheet]}.webp" width="1536" height="${sheet===3?1536:1024}"/></svg></g>`;
+const emphasis=`<path d="M-39-22L-75-73 -51-82 -27-29ZM-5-38L-8-109 21-105 9-35ZM40-14L67-77 87-62 51-6Z" fill="${lime}" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>`;
+const twinkle=`<path d="M0-26 7-8 26-9 12 5 17 24 0 14-17 24-12 5-26-9-7-8Z" fill="${lime}" stroke="${ink}" stroke-width="4"/>`;
+const ground=name=>`<g id="${name}"><ellipse rx="101" ry="12" fill="${ink}" opacity=".57"/><path d="M-130 -3H-83M79 5H140M-115 13H-38" stroke="${ink}" stroke-width="3" stroke-linecap="round"/></g>`;
+const ladder=`<g id="ladder" stroke-linejoin="round" stroke="${ink}" stroke-width="5">
+ ${seq(7,i=>`<rect x="-32" y="${-35-i*37}" width="64" height="12" rx="3" fill="${milk}"/>`)}
+ ${[-1,1].map(side=>`<g transform="translate(${side*33} 0)"><rect x="-8" y="-280" width="16" height="280" rx="4" fill="${lime}"/><path d="M-3 -271V-18" stroke="${milk}" stroke-width="3"/><rect x="-10" y="-14" width="20" height="14" rx="3" fill="${pink}"/></g>`).join('')}</g>`;
+const ensemble=`<g id="ensemble">
+ <g id="streaks" stroke="${milk}" stroke-linecap="round" stroke-width="6">${seq(8,i=>`<path d="M${(i<4?-1:1)*(83+i%4*17)} -350v${230-i%3*44}"/>`)}</g>
+ <g id="burst" stroke="${ink}" stroke-width="5" stroke-linejoin="round"><path fill="${pink}" d="${sun(15,201,101)}"/><path fill="${lime}" d="${sun(15,163,78)}"/></g>
+ ${actor('ape',0)}${actor('rise',2)}
+ <g id="boom" stroke="${ink}" stroke-width="11" fill="none" stroke-linecap="square" stroke-linejoin="round">
+ ${[ink,milk].map((c,i)=>`<path d="M-65 -20H-91V20H-73C-54 20-54-3-72-3H-90 M-46-21L-32 4M-16-21L-36 20M0 20V-20L17 4 35-20V20M57-21V4 M57 19V20" stroke="${c}" stroke-width="${i?9:19}"/>`).join('')}</g>
+ ${ground('groundP')}${ground('groundF')}${ground('groundT')}
+ ${actor('panda',1)}${actor('pandaStep',2)}
+ ${actor('giraffe',1)}${actor('giraffeStep',2)}${actor('rescue',3)}
+ ${actor('tiger',0)}${actor('tigerStep',2)}
+ ${ladder}
+ ${seq(3,i=>`<g id="alert${i}">${emphasis}</g><g id="dizzy${i}">${twinkle}</g>`)}
+ <g id="tap" stroke="${ink}" stroke-width="4" fill="${lime}" stroke-linejoin="round"><path d="M-50 1L-101-26-96-8-134 0ZM49 1L91-35 88-15 123-8Z"/></g>
+</g>`;
+
 const scene=`${defs}
 <g transform="translate(600 410)">
 <circle r="1750" fill="url(#g)"/>
@@ -131,6 +156,7 @@ ${seq(2,i=>`<path transform="scale(${i?-1:1} 1)" d="M127-175 140-127 133 105ZM15
 <path id="jet" stroke="${mint}" stroke-width="33"/>
 <path id="shine" stroke="white" stroke-width="8" transform="translate(-6 1)" stroke-dasharray="47 16 10 16"/>
 </g>
+${ensemble}
 <g id="nameArt"><g clip-path="url(#pour)">${lettering()}</g></g>
 <g id="spray"><path fill="${mint}" stroke="${ink}" stroke-width="5" d="M-49 14Q-104-30-72-33Q-54-38-39-12Q-69-81-33-76Q-17-77-15-30Q23-91 35-58Q41-46 17-23Q62-57 71-29Q80-10 34 3Q10 30-49 14Z"/>
 <path fill="none" stroke="white" stroke-width="7" stroke-linecap="round" d="M-35-55-31-42M4-24 19-51"/></g>
@@ -180,8 +206,13 @@ function pose(t,attr,portrait=0,viewWidth=1260,viewHeight=840){
  const wide=clamp((viewWidth-1190)/610);
  const settle=smooth(4.79,5.32);
  const titleWidth=1+.026*bounce+settle*Math.min(.35,viewWidth*.958/1060-1);
- const titleHeight=1+.026*bounce+settle*(.17+wide*.035+.16*portrait);
- attr('nameArt','transform',`translate(600 ${592-176*settle}) scale(${titleWidth} ${titleHeight}) translate(-600 -592)`);
+ const titleHeight=1+.026*bounce+settle*(.075+wide*.035+.16*portrait);
+ // The title, feet and ladder share the same landing plane at every aspect ratio.
+ const hit=7.92, down=t-hit;
+ const jolt=down<0?0:Math.exp(-8*down)*sin(23*down)*45;
+ const baseline=592-202*settle+jolt;
+ attr('nameArt','transform',`translate(600 ${baseline}) scale(${titleWidth} ${titleHeight}) translate(-600 -592)`);
+
  const splash=smooth(2.49,2.65)*(1-smooth(4.5,4.83));
  move('spray',tx,ty,18*sin(22*t),splash*(.88+.12*sin(28*t)));
  for(let i=0;i<26;i++){
@@ -221,19 +252,116 @@ function pose(t,attr,portrait=0,viewWidth=1260,viewHeight=840){
   const left=pop(5.85),right=pop(6.01);
   const gap=extra;
   move('fruit',321-(62+wide*118)*left,342-(168+gap)*left,102*left,1.15*left);
-  move('cube',846+(91+wide*111)*right,503+(165+gap)*right,-80+98*right,1.16*right);
+  move('cube',846+(side-386)*right,503+(165+gap)*right,-80+98*right,1.16*right);
  }
- const points=[[149,212,.76],[414,143,.85],[674,189,1.15],[943,136,.95],[264,616,.86],[741,695,.72],[1053,623,.77],[410,674,1.24],[856,200,.61],[560,628,.64]];
+ // Keep space open beneath the title for the cast.
+ const room=clamp((viewWidth-1375)/200);
+ fade('coupe',room);fade('cube',room);
+ const points=[[149,212,.76],[365,122,.78],[674,189,1.15],[943,136,.95],[264,616,.86],[741,695,.72],[1053,623,.77],[410,674,1.24],[856,200,.61],[560,628,.64]];
  sparks.forEach(([xx,yy,s],i)=>{
   if(t<5.2){
    move('spark'+i,xx,yy,sin(t*4+i)*16,s*(.63+.34*sin(t*5+i*4))*intro*(1-smooth(4.43,4.95)));
   }else{
-   const [px,py,scale]=points[i],k=pop(6.08+i*.035,.32);
+   const [px,py,scale]=points[i],k=(i===2||py>410?0:1)*pop(6.08+i*.035,.32);
    move('spark'+i,600+(px-600)*(1+((i===0||i===6) ? .31 : .17)*wide),410+(py-410)*k*(1+extra/330),25*(1-k)+8*sin(i),scale*k);
   }
  });
-}
+ // The performers enter beneath the lettering, the tiger leading the line.
+ const show=(id,on)=>attr(id,'display',on?'inline':'none');
+ show('ensemble',t>=5.45);
+ if(t<5.45)return;
+ const floor=410+Math.min(655,viewHeight*.399);
+ const size=Math.min(428,floor-390-136*titleHeight-10);
+ const unit=size/270, foot=baseline-60*titleHeight;
+ const topH=Math.min(435,390-60*titleHeight-410+.409*viewHeight);
+ const off=viewWidth*.5+size*.62;
+ const left=600-Math.min(292,viewWidth*.215);
+ const giraffeX=left+size*.56, pandaX=left-size*.21;
+ const tigerX=600+Math.min(343,viewWidth*.25);
+ const cell=(id,n,x,y,h,angle=0,flip=1)=>{
+  show(id,true);
+  attr(id+'Cell','viewBox',n===6?'0 0 1536 1536':`${n%3*512} ${Math.floor(n/3)*512} 512 512`);
+  attr(id,'transform',`translate(${x} ${y}) rotate(${angle}) scale(${flip*h/482} ${h/482})`);
+ };
+ for(const id of ['ape','rise','panda','pandaStep','giraffe','giraffeStep','rescue','tiger','tigerStep'])show(id,false);
+ // Two stride drawings and a passing pose per cycle, indexed by distance.
+ function walk(id,x,d,h,rate=1){
+  const key={tiger:0,giraffe:1,panda:2}[id],offset=key===1?0:3;
+  const phase=Math.abs(d)/(h*.49)*rate;
+  const passing=phase%1>.23&&phase%1<.76;
+  const lift=sin(PI*(phase%1));
+  cell(passing?id+'Step':id,passing?key:offset+Math.floor(phase)%2,
+   x,floor-h*.052*lift,h,3*lift);
+ }
+ const entrance=(start,end,x)=>{
+  const u=step(start,end);
+  return mix(600-off,x,u<.83?u/.915:1-(1-u)**2/.3111);
+ };
+ const pathT=entrance(5.45,7.23,tigerX);
+ const pathF=entrance(5.85,7.27,giraffeX);
+ const pathP=entrance(6.2,7.34,pandaX);
+ const hop=(start)=>sin(PI*step(start,start+.37));
+ const jump=hop(hit),sh=hop(hit+.05);
+ const fH=size,pH=size*.83,tH=size*.91;
+ const flee=smooth(8.55,9.42);
+ const back=step(9.49,10.96);
+ const place=smooth(10.73,endTime);
+ const lx=600+Math.min(195,viewWidth*.137);
+ const reach=lx+tH*.20;
+ const tigerPos=t<8.55?pathT:t<9.49?mix(tigerX,600+off,flee):mix(600+off,reach,back*(1.65-.65*back));
+ move('groundT',tigerPos,floor,0,.81*unit);
+ move('groundP',pathP,floor,0,.79*unit);
+ move('groundF',pathF,floor,0,.67*unit);
+ if(t<7.23 || (t>8.55&&t<9.49))walk('tiger',tigerPos,tigerPos-tigerX,tH);
+ else if(t>=9.49&&t<10.82){
+  const carryStep=Math.abs(tigerPos-reach)/(tH*.44);
+  const mid=carryStep%1>.29&&carryStep%1<.77;
+  cell(mid?'tiger':'tigerStep',mid?5:3,tigerPos,floor-10*unit*sin(PI*(carryStep%1)),tH,-3);
+ }else cell('tiger',5,tigerPos,floor-jump*31*unit,tH,10*jump);
+ // Carry the ladder clear of the floor. Tilt it against the underside of the sign.
+ show('ladder',t>=9.49);
+ const length=(floor-390-titleHeight*129+13);
+ const lift=(1-place*place)*(45+6*Math.abs(sin((tigerPos-reach)/32)))*unit;
+ attr('ladder','transform',`translate(${tigerPos-.20*tH} ${floor-lift}) skewX(${mix(7,14,place)}) scale(${unit*.87} ${length/280})`);
+ show('tap',t>=endTime);
+ move('tap',lx,floor,0,unit*.85);
 
+ // Faint, catch, then hold the shared pose on the frame the ladder touches down.
+ const faint=smooth(10.24,10.99),sink=smooth(10.70,11.02);
+ const caught=10.99;
+ if(t<caught){
+  if(t<7.34)walk('panda',pathP,pathP-pandaX,pH);
+  else cell('panda',5,pandaX+size*.16*faint,floor-sh*27*unit,pH,sh*-9+faint*5);
+  if(t<7.27)walk('giraffe',pathF,pathF-giraffeX,fH);
+  else if(t<10.65)cell('giraffe',2,giraffeX,floor-jump*25*unit,fH, -11*jump-24*faint+2*sin(12*t));
+  else cell('giraffeStep',4,giraffeX-.16*size,floor,fH*(1-.12*sink),-21*sink);
+ }else{
+  const weight=hop(caught);
+  cell('rescue',6,left+.13*size,floor+size*.018,size*(.97-.057*weight),-2*weight);
+ }
+ for(let i=0;i<3;i++){
+  const k=pop(7.43+i*.09,.24)*(1-smooth(8.51,8.8));
+  move('alert'+i,[tigerX+.31*tH,giraffeX+.22*fH,pandaX-.36*pH][i],
+   floor-[.79*tH,.83*fH,.83*pH][i],[48,46,-46][i],k*.71*unit);
+  const a=t*5+i*PI*2/3;
+  const orbit=left-size*.15+size*.11*cos(a);
+  move('dizzy'+i,orbit+(1-sink)*size*.36,floor-size*(.91+.055*sin(a)),t*100+i*30,pop(10.28+i*.08,.26)*unit*.68);
+ }
+ // Discrete falling, weight-bearing, rising and standing poses.
+ const gx=600-52*titleWidth,fall=step(7.16,hit);
+ const gy=mix(410-viewHeight/2-32,foot,fall*(.38+.62*fall));
+ const power=hop(8.45);
+ const apex=topH/280;
+ if(t>=7.16&&t<hit)cell('ape',0,gx,gy,topH*1.04,-18*(1-fall));
+ else if(t>=hit&&t<8.43)cell('ape',1,gx,foot,topH*(.78+.21*smooth(hit,8.37)));
+ else if(t>=8.43&&t<8.73)cell('rise',5,gx,foot,topH*(.89+.10*power));
+ else if(t>=8.73)cell('ape',2,gx,foot,topH*(1+.045*power));
+ show('streaks',t>7.23&&t<hit);
+ move('streaks',gx,gy,0,apex*1.35);
+ move('burst',gx,foot-topH*.24,0,apex*pop(hit,.18)*(1-smooth(8.19,8.59)));
+ move('boom',gx+topH*.93,foot-topH*.6,-11,apex*1.2*pop(hit,.21)*(1-smooth(8.64,8.93)));
+
+}
 
 if(typeof document!=='undefined'){
  const embedded=document.body.classList.contains('home');
@@ -263,7 +391,7 @@ if(typeof document!=='undefined'){
  function size(){
   const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
   portrait=clamp(h/w-1);
-  const k=embedded ? Math.max(1190/w,790/h) : Math.max(1190/w,(h<520?990:1070)/h);
+  const k=embedded ? Math.max(1190/w,915/h) : Math.max(1190/w,(h<520?990:1070)/h);
   viewWidth=w*k;viewHeight=h*k;
   svg.setAttribute('viewBox',`${600-w*k/2} ${410-h*k/2} ${w*k} ${h*k}`);
  }
@@ -276,16 +404,19 @@ if(typeof document!=='undefined'){
  if('ResizeObserver' in window)new ResizeObserver(scheduleResize).observe(stage);
  else window.addEventListener('resize',scheduleResize,{passive:true});
  const elements=new Map([...svg.querySelectorAll('[id]')].map(el=>[el.id,el]));
- const update=(id,key,value)=>elements.get(id).setAttribute(key,value);
+ const update=(id,key,value)=>{
+  const el=elements.get(id);
+  if(el.getAttribute(key)!==String(value))el.setAttribute(key,value);
+ };
  let frame;
  function replay(){
   cancelAnimationFrame(frame);
   let start;
   function tick(now){
    if(start===undefined) start=now;
-   const t=Math.min((now-start)/1000,6.8);
+   const t=Math.min((now-start)/1000,endTime);
    draw(t);
-   if(t<6.8) frame=requestAnimationFrame(tick);
+   if(t<endTime) frame=requestAnimationFrame(tick);
   }
   frame=requestAnimationFrame(tick);
  }
@@ -295,9 +426,9 @@ if(typeof document!=='undefined'){
   // The hero is a flat, full-width composition. Scrolling moves the entire
   // section normally instead of folding a clipped SVG plane into perspective.
   // This avoids visible side/bottom seams and removes work on every scroll.
-  motion.addEventListener?.('change',()=>{if(motion.matches){cancelAnimationFrame(frame);draw(6.8)}});
+  motion.addEventListener?.('change',()=>{if(motion.matches){cancelAnimationFrame(frame);draw(endTime)}});
  }
- if(motion.matches || (embedded && location.hash)) draw(6.8);
+ if(motion.matches || (embedded && location.hash)) draw(endTime);
  else replay();
 }
 
